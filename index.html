@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Trắc Nghiệm - Chương 5 & Chương 6</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 24px 16px;
+      box-shadow: 0 4px 20px rgba(30, 58, 138, 0.25);
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    header h1 { font-size: 1.45rem; font-weight: 700; }
+    header p { font-size: 0.9rem; opacity: 0.9; margin-top: 4px; }
+
+    .stats-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+    }
+
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    button.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    button.btn-success {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    button.btn-danger-outline {
+      color: var(--danger);
+      border-color: #fecaca;
+      background: #fff5f5;
+    }
+
+    button.btn-danger-outline:hover {
+      background: var(--danger-soft);
+    }
+
+    select, input[type="search"] {
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card);
+      color: var(--text);
+    }
+
+    input[type="search"] {
+      min-width: 220px;
+      flex: 1;
+      max-width: 340px;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .q-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .star-btn {
+      padding: 5px 10px;
+      font-size: 0.85rem;
+      border-radius: 8px;
+    }
+
+    .star-btn.starred {
+      background: var(--warning-soft);
+      border-color: #fcd34d;
+      color: var(--warning);
+    }
+
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      color: #0f172a;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #fff;
+      text-align: left;
+      width: 100%;
+      font-weight: 400;
+    }
+
+    .option-item:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-key {
+      font-weight: 700;
+      min-width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-item.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .option-item.correct .option-key {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .option-item.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: #7f1d1d;
+    }
+
+    .option-item.wrong .option-key {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .feedback-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .feedback-box.show { display: block; }
+    .feedback-box.ok { background: var(--success-soft); color: #14532d; border: 1px solid #86efac; }
+    .feedback-box.bad { background: var(--danger-soft); color: #7f1d1d; border: 1px solid #fca5a5; }
+    .feedback-box.info { background: var(--primary-soft); color: #1e3a8a; border: 1px solid #bfdbfe; }
+
+    .q-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .sidebar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 16px;
+    }
+
+    .sidebar h3 {
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .grid-btn {
+      padding: 6px 0;
+      font-size: 0.8rem;
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    .grid-btn.current { outline: 2px solid var(--primary); outline-offset: 1px; font-weight: 700; }
+    .grid-btn.g-correct { background: var(--success-soft); border-color: #86efac; color: #14532d; }
+    .grid-btn.g-wrong { background: var(--danger-soft); border-color: #fca5a5; color: #7f1d1d; }
+    .grid-btn.g-answered { background: var(--primary-soft); border-color: #93c5fd; color: #1e3a8a; }
+
+    .summary-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      display: none;
+    }
+
+    .summary-box.show { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>ÔN TẬP TRẮC NGHIỆM — CHƯƠNG 5 & CHƯƠNG 6</h1>
+        <p>Kinh tế thị trường định hướng XHCN • Quan hệ lợi ích • CNH, HĐH & Hội nhập kinh tế quốc tế</p>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-pill" id="stat-progress">Đã làm: 0/0</div>
+        <div class="stat-pill" id="stat-score">Đúng: 0</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="toolbar">
+      <div class="toolbar-row">
+        <div class="btn-group" id="chapter-tabs">
+          <button data-chapter="all" class="active">Tất cả (166 câu)</button>
+          <button data-chapter="5">Chương 5 (80 câu)</button>
+          <button data-chapter="6">Chương 6 (86 câu)</button>
+        </div>
+
+        <div class="btn-group" id="mode-tabs">
+          <button data-mode="practice" class="active">Ôn tập tức thì</button>
+          <button data-mode="exam">Chế độ làm bài</button>
+        </div>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="btn-group">
+          <select id="filter-select" aria-label="Lọc câu hỏi">
+            <option value="all">Lọc: Tất cả câu hỏi</option>
+            <option value="wrong">Chỉ câu trả lời sai</option>
+            <option value="unanswered">Chỉ câu chưa làm</option>
+            <option value="starred">Chỉ câu đã đánh dấu ★</option>
+          </select>
+
+          <input type="search" id="search-input" placeholder="Tìm kiếm nội dung câu hỏi..." />
+        </div>
+
+        <div class="btn-group">
+          <button id="shuffle-btn">Xáo trộn câu hỏi</button>
+          <button id="submit-exam-btn" class="btn-success" style="display:none;">Nộp bài & Chấm điểm</button>
+          <button id="reset-btn" class="btn-danger-outline">Làm lại từ đầu</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary-box" id="summary-box"></div>
+
+    <div class="main-grid">
+      <div id="question-area"></div>
+
+      <aside class="sidebar">
+        <h3>Danh sách câu hỏi</h3>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--success-soft);border:1px solid #86efac"></i>Đúng</span>
+          <span><i class="dot" style="background:var(--danger-soft);border:1px solid #fca5a5"></i>Sai</span>
+          <span><i class="dot" style="background:var(--primary-soft);border:1px solid #93c5fd"></i>Đã chọn</span>
+        </div>
+        <div class="q-grid" id="q-grid"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const RAW_C5 = [
+      { n: 1, q: "Điền từ ngữ thích hợp vào chỗ chấm: Kinh tế thị trường định hướng xã hội chủ nghĩa là nền kinh tế vận hành theo các ...(1)... của thị trường, đồng thời góp phần hướng tới từng bước xác lập một xã hội mà ở đó dân giàu, nước mạnh, ...(2)..., văn minh; có sự điều tiết của Nhà nước do Đảng Cộng sản Việt Nam ...(3)...", opts: { A: "(1) nguyên tắc; (2) công bằng, dân chủ; (3) lãnh đạo", B: "(1) quy luật; (2) công bằng, dân chủ; (3) quản lí", C: "(1) quy luật; (2) dân chủ, công bằng; (3) lãnh đạo", D: "(1) nguyên tắc; (2) dân chủ, công bằng; (3) lãnh đạo" }, ans: "C" },
+      { n: 2, q: "Nền kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam với sự hoạt động kinh tế của các chủ thể, hướng tới góp phần xác lập một hệ giá trị toàn diện bao gồm...", opts: { A: "dân giàu, nước mạnh, dân chủ, công bằng, văn minh", B: "phát triển, bình đẳng, dân chủ, đoàn kết, văn minh", C: "dân giàu, tự chủ, tự do, công bằng, hiệu quả", D: "hiệu quả, chất lượng, năng suất, tiến bộ, văn minh" }, ans: "A" },
+      { n: 3, q: "Khẳng định nào dưới đây là đúng khi nói về đặc trưng của nền kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam? Nền kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam...", opts: { A: "mang các đặc trưng chung vốn có của kinh tế thị trường nói chung, không bao hàm các đặc trưng riêng của Việt Nam", B: "vừa bao hàm đầy đủ các đặc trưng chung vốn có của kinh tế thị trường nói chung vừa có những đặc trưng riêng của Việt Nam", C: "không bao hàm đầy đủ các đặc trưng chung vốn có của kinh tế thị trường mà có những đặc trưng riêng của Việt Nam", D: "chỉ bao hàm các đặc trưng của nền kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam" }, ans: "B" },
+      { n: 4, q: "Đảng ta khẳng định: Kinh tế thị trường định hướng xã hội chủ nghĩa là mô hình kinh tế tổng quát của thời kì quá độ lên chủ nghĩa xã hội ở nước ta, tại Đại hội đại biểu toàn quốc lần thứ mấy?", opts: { A: "Đại hội đại biểu toàn quốc lần thứ VIII", B: "Đại hội đại biểu toàn quốc lần thứ IX", C: "Đại hội đại biểu toàn quốc lần thứ X", D: "Đại hội đại biểu toàn quốc lần thứ XI" }, ans: "B" },
+      { n: 5, q: "Phát triển kinh tế thị trường định hướng xã hội chủ nghĩa là tất yếu ở Việt Nam, không xuất phát từ những lí do cơ bản nào dưới đây?", opts: { A: "Sự phù hợp với xu hướng phát triển khách quan của Việt Nam trong bối cảnh thế giới hiện nay", B: "Tính ưu việt của kinh tế thị trường trong thúc đẩy phát triển Việt Nam theo định hướng xã hội chủ nghĩa", C: "Sự phù hợp với nguyện vọng mong muốn dân giàu, nước mạnh, dân chủ, công bằng, văn minh của người dân Việt Nam", D: "Xu hướng tự khắc phục các thất bại và khuyết tật của thị trường, không cần sự can thiệp của Nhà nước" }, ans: "D" },
+      { n: 6, q: "Kinh tế thị trường định hướng xã hội chủ nghĩa hướng tới phát triển lực lượng sản xuất, xây dựng cơ sở vật chất - kĩ thuật của chủ nghĩa xã hội; nâng cao đời sống nhân dân, thực hiện “dân giàu, nước mạnh, dân chủ, công bằng, văn minh” là nội dung thể hiện đặc trưng nào của kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam?", opts: { A: "về quan hệ sở hữu", B: "về quan hệ quản lí", C: "về mục tiêu", D: "về quan hệ phân phối" }, ans: "C" },
+      { n: 7, q: "Quan hệ giữa con người với con người trong quá trình sản xuất và tái sản xuất xã hội trên cơ sở chiếm hữu nguồn lực của quá trình sản xuất và kết quả lao động tương ứng của quá trình sản xuất hay tái sản xuất ấy trong một điều kiện lịch sử nhất định là nội dung thể hiện khái niệm nào?", opts: { A: "Sở hữu", B: "Chiếm hữu", C: "Tư hữu", D: "Công hữu" }, ans: "A" },
+      { n: 8, q: "Khi đề cập đến sở hữu, hàm ý trong đó không bao gồm yếu tố nào dưới đây?", opts: { A: "Chủ thể sở hữu", B: "Tính chất sở hữu", C: "Đối tượng sở hữu", D: "Lợi ích từ đối tượng sở hữu" }, ans: "C" },
+      { n: 9, q: "Sở hữu chịu sự quy định trực tiếp của yếu tố nào dưới đây?", opts: { A: "Sự phát triển của kiến trúc thượng tầng", B: "Trình độ của lực lượng sản xuất", C: "Trình độ của quan hệ sản xuất", D: "Sự phù hợp của quan hệ sản xuất" }, ans: "B" },
+      { n: 10, q: "Sở hữu bao gồm những nội dung nào?", opts: { A: "Kinh tế và pháp lí", B: "Chủ thể sở hữu và đối tượng sở hữu", C: "Kinh tế và quản lí", D: "Chủ thể sở hữu và pháp lí" }, ans: "A" },
+      { n: 11, q: "Kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam là nền kinh tế...", opts: { A: "có nhiều hình thức sở hữu, nhiều thành phần kinh tế", B: "có một hình thức sở hữu, nhiều thành phần kinh tế", C: "có nhiều hình thức sở hữu, một thành phần kinh tế.", D: "có hai hình thức sở hữu, hai thành phần kinh tế." }, ans: "A" },
+      { n: 12, q: "Sở hữu phản ánh việc chiếm hữu các yếu tố nào dưới đây?", opts: { A: "Quá trình sản xuất và kết quả của lao động", B: "Quá trình trao đổi và kết quả của lao động", C: "Các nguồn lực của sản xuất và kết quả của lao động", D: "Các nguồn lực đầu vào và tổ chức quản lí sản xuất" }, ans: "C" },
+      { n: 13, q: "Các thành phần kinh tế dựa trên chế độ công hữu là", opts: { A: "kinh tế nhà nước và kinh tế tư nhân", B: "kinh tế nhà nước và kinh tế tập thể", C: "kinh tế tư nhân và kinh tế tập thể", D: "kinh tế tư nhân và kinh tế có vốn đầu tư nước ngoài" }, ans: "B" },
+      { n: 14, q: "Thành phần kinh tế tư nhân dựa trên chế độ sở hữu nào?", opts: { A: "Công hữu", B: "Công cộng", C: "Tư nhân", D: "Tập thể" }, ans: "C" },
+      { n: 15, q: "Trong nền kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam thành phần kinh tế nào dưới đây giữ vai trò chủ đạo?", opts: { A: "Kinh tế tập thể", B: "Kinh tế nhà nước", C: "Kinh tế tư nhân", D: "Kinh tế có vốn đầu tư nước ngoài" }, ans: "B" },
+      { n: 16, q: "Điền từ ngữ thích hợp điền vào chỗ chấm: Trong nền kinh tế thị trường định hướng xã hội chủ nghĩa, ...(1)... đóng vai trò chủ đạo, cùng với ...(2)... ngày càng trở thành nền tảng vững chắc của nền kinh tế quốc dân.", opts: { A: "(1) kinh tế nhà nước; (2) kinh tế tư nhân", B: "(1) kinh tế nhà nước; (2) kinh tế tập thể", C: "(1) kinh tế tư nhân; (2) kinh tế tập thể", D: "(1) kinh tế tư nhân; (2) kinh tế nhà nước" }, ans: "B" },
+      { n: 17, q: "Trong nền kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam, thành phần kinh tế nào là một động lực quan trọng của nền kinh tế quốc dân?", opts: { A: "Kinh tế tư nhân", B: "Kinh tế nhà nước", C: "Kinh tế có vốn đầu tư nước ngoài", D: "Kinh tế tập thể" }, ans: "A" },
+      { n: 18, q: "Khẳng định nào dưới đây là sai khi nói về vai trò của kinh tế nhà nước?", opts: { A: "Kinh tế nhà nước là đòn bẩy để thúc đẩy tăng trưởng nhanh, bền vững và giải quyết các vấn đề xã hội", B: "Kinh tế nhà nước đứng độc lập, tách rời với toàn bộ nền kinh tế và các thành phần kinh tế khác", C: "Kinh tế nhà nước mở đường, hướng dẫn, hỗ trợ các thành phần kinh tế khác cùng phát triển", D: "Kinh tế nhà nước làm lực lượng vật chất để Nhà nước thực hiện chức năng điều tiết, quản lí nền kinh tế." }, ans: "B" },
+      { n: 19, q: "Nhận định nào dưới đây là sai khi nói về vị trí, quan hệ giữa các thành phần kinh tế?", opts: { A: "Mỗi thành phần kinh tế đều là một bộ phận cấu thành của nền kinh tế quốc dân", B: "Các thành phần kinh tế cùng tồn tại và phát triển, đều bình đẳng trước pháp luật", C: "Các chủ thể thuộc các thành phần kinh tế bình đẳng, hợp tác, cạnh tranh cùng phát triển theo pháp luật", D: "Các thành phần kinh tế tách biệt, đối lập nhau và không bình đẳng trước pháp luật" }, ans: "D" },
+      { n: 20, q: "Nhà nước quản lí và thực hành cơ chế quản lí là Nhà nước pháp quyền xã hội chủ nghĩa của nhân dân, do nhân dân, vì nhân dân dưới sự lãnh đạo của Đảng Cộng sản, chịu sự làm chủ và giám sát của nhân dân là nội dung thể hiện đặc trưng nào của nền kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam?", opts: { A: "về mục tiêu", B: "về quan hệ sở hữu và thành phần kinh tế", C: "về quan hệ quản lí nền kinh tế", D: "về quan hệ phân phối" }, ans: "C" },
+      { n: 21, q: "Trong điều kiện nền kinh tế thị trường hiện nay, Nhà nước thông qua cơ chế, chính sách và các công cụ quản lí kinh tế để tác động vào thị trường không nhằm mục đích nào dưới đây?", opts: { A: "Bảo đảm tính bền vững của các cân đối kinh tế vĩ mô", B: "Khắc phục những khuyết tật của kinh tế thị trường", C: "Điều tiết nền kinh tế theo cơ chế kế hoạch hoá tập trung", D: "Hỗ trợ thị trường trong nước khi cần thiết" }, ans: "C" },
+      { n: 22, q: "Đảng Cộng sản Việt Nam lãnh đạo nền kinh tế thị trường định hướng xã hội chủ nghĩa thông qua...", opts: { A: "pháp luật, chiến lược, kế hoạch và các chủ trương, quyết sách lớn", B: "cương lĩnh, đường lối phát triển kinh tế-xã hội và các chủ trương, quyết sách lớn", C: "cương lĩnh, pháp luật, chiến lược, kế hoạch và các chủ trương, quyết sách lớn", D: "pháp luật, chiến lược, quy hoạch và cơ chế, chính sách và các công cụ kinh tế" }, ans: "B" },
+      { n: 23, q: "Trong nền kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam, việc phân phối kết quả làm ra (đầu ra) chủ yếu theo", opts: { A: "kết quả lao động, hiệu quả kinh tế, mức độ đóng góp vốn cùng các nguồn lực khác và thông qua hệ thống an sinh xã hội, phúc lợi xã hội", B: "nguồn lực đầu vào, cơ hội phát triển của các chủ thể và thông qua hệ thống an sinh xã hội, phúc lợi xã hội", C: "hiệu quả kinh tế, tiếp cận và sử dụng các cơ hội và điều kiện phát triển của mọi chủ thể kinh tế", D: "mức độ đóng góp vốn, các nguồn lực đầu vào cùng các nguồn lực khác và thông qua hệ thống an sinh xã hội, phúc lợi xã hội" }, ans: "A" },
+      { n: 24, q: "Quan hệ phân phối bị chi phối và quyết định bởi...", opts: { A: "quan hệ giữa gắn tăng trưởng kinh tế với công bằng xã hội.", B: "quan hệ quản lí nền kinh tế.", C: "quan hệ sản xuất và trao đổi.", D: "quan hệ sở hữu về tư liệu sản xuất." }, ans: "D" },
+      { n: 25, q: "Nền kinh tế thị trường định hướng xã hội chủ nghĩa thực hiện nhiều hình thức phân phối khác nhau, thực chất là", opts: { A: "thực hiện các lợi ích kinh tế.", B: "điều chỉnh quan hệ sở hữu.", C: "thực hiện trách nhiệm kinh tế.", D: "thực hiện lợi ích xã hội" }, ans: "A" },
+      { n: 26, q: "Nội dung nào dưới đây không phải là tác dụng của việc thực hiện nhiều hình thức phân phối ở nước ta?", opts: { A: "Thúc đẩy tăng trưởng kinh tế và tiến bộ xã hội", B: "Góp phần cải thiện và nâng cao đời sống cho nhân dân", C: "Bảo đảm công bằng xã hội trong sử dụng các nguồn lực kinh tế", D: "Thực hiện lợi ích nhóm trong sử dụng các nguồn lực kinh tế" }, ans: "D" },
+      { n: 27, q: "Những hình thức phân phối nào phản ánh định hướng xã hội chủ nghĩa của nền kinh tế thị trường ở Việt Nam?", opts: { A: "Phân phối theo lao động và hiệu quả kinh tế, phân phối theo phúc lợi", B: "Phân phối theo mức độ đóng góp vốn và phân phối các yếu tố sản xuất", C: "Phân phối theo lao động, theo mức độ đóng góp vốn và phân phối theo phúc lợi", D: "Phân phối theo quy mô vốn và hiệu quả kinh tế, phân phối theo phúc lợi" }, ans: "A" },
+      { n: 28, q: "Đặc trưng nào phản ánh thuộc tính quan trọng mang tính định hướng xã hội chủ nghĩa của nền kinh tế thị trường ở Việt Nam?", opts: { A: "về mục tiêu", B: "về quan hệ giữa gắn tăng trưởng kinh tế với công bằng xã hội", C: "về quan hệ phân phối", D: "về quan hệ quản lí nền kinh tế" }, ans: "B" },
+      { n: 29, q: "Những quy tắc, luật pháp, bộ máy quản lí và cơ chế vận hành nhằm điều chỉnh các hoạt động của con người trong một chế độ xã hội là nội dung thể hiện khái niệm nào?", opts: { A: "Thể chế", B: "Quy luật", C: "Nguyên tắc", D: "Quản lí" }, ans: "A" },
+      { n: 30, q: "Hệ thống quy tắc, luật pháp, bộ máy quản lí và cơ chế vận hành nhằm điều chỉnh hành vi của các chủ thể kinh tế, các hành vi sản xuất kinh doanh và các quan hệ kinh tế là nội dung thể hiện khái niệm nào?", opts: { A: "Cơ cấu kinh tế", B: "Cơ cấu giai cấp", C: "Thể chế kinh tế", D: "Thể chế chính trị" }, ans: "C" },
+      { n: 31, q: "Yếu tố nào dưới đây không phải là bộ phận cơ bản của thể chế kinh tế?", opts: { A: "Hệ thống pháp luật về kinh tế của nhà nước", B: "Các quy tắc xã hội không được nhà nước thừa nhận", C: "Hệ thống các chủ thể thực hiện các hoạt động kinh tế", D: "Các cơ chế, phương pháp thực hiện, vận hành nền kinh tế" }, ans: "B" },
+      { n: 32, q: "Hệ thống đường lối, chủ trương chiến lược, hệ thống luật pháp, chính sách quy định xác lập cơ chế vận hành, điều chỉnh chức năng, hoạt động, mục tiêu, phương thức hoạt động, các quan hệ lợi ích của các tổ chức, các chủ thể kinh tế nhằm hướng tới xác lập đồng bộ các yếu tố thị trường, các loại thị trường hiện đại theo hướng góp phần thúc đẩy dân giàu, nước mạnh, dân chủ, công bằng, văn minh là nội dung thể hiện khái niệm nào dưới đây?", opts: { A: "Thể chế kinh tế thị trường định hướng xã hội chủ nghĩa", B: "Thể chế sở hữu của nền kinh tế thị trường", C: "Thể chế chính trị của kinh tế thị trường định hướng xã hội chủ nghĩa", D: "Thể chế kinh tế thị trường tư bản chủ nghĩa" }, ans: "A" },
+      { n: 33, q: "Việc hoàn thiện thể chế kinh tế thị trường định hướng xã hội chủ nghĩa xuất phát từ lí do nào dưới đây?", opts: { A: "Hệ thống thể chế hiệu quả, đồng bộ các yếu tố thị trường và các loại thị trường", B: "Hệ thống đã đầy đủ các yếu tố thị trường, các loại thị trường nên cần phải hoàn thiện", C: "Thể chế kinh tế thị trường đã đồng bộ, hệ thống thể chế đầy đủ nhưng còn kém hiệu lực", D: "Thể chế còn chưa đồng bộ, hệ thống thể chế chưa đầy đủ, kém hiệu lực" }, ans: "D" },
+      { n: 34, q: "Nội dung nào dưới đây không liên quan đến việc hoàn thiện thể chế về sở hữu trong nền kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam?", opts: { A: "Thể chế hoá đầy đủ quyền tài sản của Nhà nước, tổ chức và cá nhân", B: "Hoàn thiện pháp luật về quản lí, khai thác và sử dụng tài nguyên thiên nhiên", C: "Hoàn thiện pháp luật về đầu tư vốn nhà nước, quản lí và sử dụng có hiệu quả tài sản công", D: "Hoàn thiện thể chế để phát triển đồng bộ, vận hành thông suốt các loại thị trường" }, ans: "D" },
+      { n: 35, q: "Việc thể chế hoá đầy đủ quyền tài sản của Nhà nước, tổ chức và cá nhân bao gồm các quyền cơ bản nào dưới đây?", opts: { A: "Quyền sở hữu, quyền tự do, quyền chiếm đoạt và hưởng lợi từ tài sản", B: "Quyền sở hữu, quyền sử dụng, quyền định đoạt và hưởng lợi từ tài sản", C: "Quyền chuyển nhượng, quyền sở hữu, quyền định đoạt và hưởng lợi từ tài sản", D: "Quyền tự do, quyền sáng tạo, quyền tự quyết và hưởng lợi từ tài sản" }, ans: "B" },
+      { n: 36, q: "Nội dung nào dưới đây là SAI khi nói về việc hoàn thiện thể chế phát triển các thành phần kinh tế, các loại hình doanh nghiệp?", opts: { A: "Thực hiện nhất quán một chế độ pháp lí kinh doanh cho các doanh nghiệp, không phân biệt hình thức sở hữu và thành phần kinh tế", B: "Mọi doanh nghiệp thuộc các thành phần kinh tế đều bình đẳng và cạnh tranh lành mạnh theo pháp luật", C: "Thực hiện nhất quán một chế độ pháp lí kinh doanh cho các doanh nghiệp, có sự phân biệt hình thức sở hữu và thành phần kinh tế", D: "Mọi doanh nghiệp thuộc các thành phần kinh tế đều hoạt động theo cơ chế thị trường" }, ans: "C" },
+      { n: 37, q: "Việc hoàn thiện thể chế kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam KHÔNG bao gồm nội dung nào dưới đây?", opts: { A: "Hoàn thiện thể chế về sở hữu, phát triển các thành phần kinh tế, các loại hình doanh nghiệp", B: "Hoàn thiện thể chế để hạn chế sự đồng bộ các yếu tố thị trường và các loại thị trường", C: "Hoàn thiện thể chế gắn tăng trưởng kinh tế với đảm bảo phát triển bền vững, tiến bộ và công bằng xã hội và thúc đẩy hội nhập quốc tế", D: "Hoàn thiện thể chế, đẩy mạnh, nâng cao năng lực lãnh đạo của Đảng và hệ thống chính trị" }, ans: "B" },
+      { n: 38, q: "Việc hoàn thiện thể chế thu hút vốn đầu tư trực tiếp nước ngoài ở nước ta không được thực hiện theo hướng", opts: { A: "chủ động lựa chọn các dự án đầu tư nước ngoài có chuyển giao công nghệ tiên tiến và quản trị hiện đại.", B: "chủ động lựa chọn các dự án đầu tư nước ngoài có cơ sở nghiên cứu và phát triển công nghệ tại Việt Nam.", C: "chủ động lựa chọn các dự án đầu tư nước ngoài tập trung vào các ngành công nghiệp nặng, khai thác tài nguyên thiên nhiên.", D: "chủ động lựa chọn các dự án đầu tư nước ngoài có cam kết liên kết, hỗ trợ doanh nghiệp trong nước tham gia chuỗi giá trị toàn cầu." }, ans: "C" },
+      { n: 39, q: "Sự thoả mãn nhu cầu của con người mà sự thoả mãn nhu cầu này phải được nhận thức và đặt trong mối quan hệ xã hội ứng với trình độ phát triển nhất định của nền sản xuất xã hội đó là nội dung thể hiện khái niệm nào?", opts: { A: "Lợi ích", B: "Giá trị sử dụng", C: "Nhu cầu", D: "Hưởng thụ" }, ans: "A" },
+      { n: 40, q: "Lợi ích vật chất đóng vai trò gì đối với hoạt động của mỗi cá nhân, tổ chức và xã hội?", opts: { A: "Phụ thuộc", B: "Quyết định", C: "Độc lập", D: "Bổ trợ" }, ans: "B" },
+      { n: 41, q: "Về bản chất, lợi ích phản ánh mục đích và động cơ của các quan hệ kinh tế giữa các chủ thể trong nền sản xuất xã hội là", opts: { A: "lợi ích xã hội", B: "lợi ích tinh thần", C: "lợi ích công cộng", D: "lợi ích kinh tế" }, ans: "D" },
+      { n: 42, q: "Biểu hiện lợi ích kinh tế của người lao động trước hết là yếu tố nào dưới đây?", opts: { A: "Thu nhập", B: "Lợi nhuận", C: "Chất lượng", D: "Trách nhiệm" }, ans: "A" },
+      { n: 43, q: "Biểu hiện lợi ích kinh tế của chủ doanh nghiệp trước hết là yếu tố nào dưới đây?", opts: { A: "Tiền công", B: "Lợi nhuận", C: "Thu nhập", D: "Trách nhiệm" }, ans: "B" },
+      { n: 44, q: "Khẳng định nào dưới đây là SAI khi nói về biểu hiện của lợi ích kinh tế?", opts: { A: "Gắn với các chủ thể kinh tế khác nhau là những lợi ích giống nhau", B: "Về lâu dài, đã tham gia vào hoạt động kinh tế thì lợi ích kinh tế là lợi ích quyết định", C: "Trong nền kinh tế thị trường, ở đâu có hoạt động sản xuất kinh doanh, lao động, ở đó có quan hệ lợi ích và lợi ích kinh tế", D: "Gắn với các chủ thể kinh tế khác nhau là những lợi ích tương ứng" }, ans: "A" },
+      { n: 45, q: "Điểm chung của tất cả các hoạt động kinh tế trong nền kinh tế thị trường là hướng tới...", opts: { A: "lợi ích", B: "tự chủ", C: "trách nhiệm", D: "cạnh tranh" }, ans: "A" },
+      { n: 46, q: "Khẳng định nào dưới đây là đúng khi nói về vai trò của lợi ích kinh tế đối với các chủ thể kinh tế - xã hội?", opts: { A: "Lợi ích kinh tế là động lực gián tiếp của các chủ thể và hoạt động kinh tế - xã hội; là cơ sở thúc đẩy sự phát triển các lợi ích khác", B: "Lợi ích kinh tế mang tính chủ quan và phụ thuộc vào sự phát triển của các lợi ích khác", C: "Lợi ích kinh tế là động lực gián tiếp của các chủ thể và hoạt động kinh tế - xã hội; là động lực mạnh mẽ để phát triển kinh tế - xã hội", D: "Lợi ích kinh tế là động lực trực tiếp của các chủ thể và hoạt động kinh tế - xã hội; là cơ sở thúc đẩy sự phát triển các lợi ích khác" }, ans: "D" },
+      { n: 47, q: "Các loại thị trường cơ bản như thị trường hàng hoá, dịch vụ; thị trường vốn; thị trường công nghệ; thị trường hàng hoá sức lao động... cần phải được hoàn thiện là nội dung của việc hoàn thiện thể chế nào dưới đây?", opts: { A: "Thể chế để phát triển đồng bộ, vận hành thông suốt các loại thị trường", B: "Thể chế phát triển đồng bộ các yếu tố thị trường", C: "Thể chế gắn kết tăng trưởng kinh tế với bảo đảm phát triển bền vững", D: "Thể chế phát triển các thành phần kinh tế, các loại hình doanh nghiệp" }, ans: "A" },
+      { n: 48, q: "Hình thức lợi ích nào là cơ sở thúc đẩy sự phát triển của các lợi ích khác?", opts: { A: "Lợi ích xã hội", B: "Lợi ích công cộng", C: "Lợi ích tập thể", D: "Lợi ích kinh tế" }, ans: "D" },
+      { n: 49, q: "Điền từ ngữ thích hợp vào chỗ chấm: Việc theo đuổi những lợi ích kinh tế không chính đáng, không hợp lí, không hợp pháp sẽ...", opts: { A: "đóng góp vào sự phát triển của nền kinh tế - xã hội.", B: "gây trở ngại cho sự phát triển kinh tế - xã hội.", C: "đem lại lợi ích kinh tế hợp pháp cho các chủ thể.", D: "tạo ra động lực cho sự phát triển của các doanh nghiệp" }, ans: "B" },
+      { n: 50, q: "Quan điểm của Đảng và Nhà nước ta về lợi ích kinh tế là: Coi lợi ích kinh tế là...", opts: { A: "động lực của các hoạt động kinh tế; phải tôn trọng lợi ích cá nhân chính đáng.", B: "yếu tố không quyết định hoạt động kinh tế; phải tôn trọng lợi ích cá nhân đáng.", C: "trở ngại của các hoạt động kinh tế; phải nhấn mạnh lợi ích tập thể chính đáng.", D: "nhân tố phụ thuộc hoạt động kinh tế; phải đảm bảo lợi ích doanh nghiệp chính đáng." }, ans: "A" },
+      { n: 51, q: "Sự thiết lập những tương tác giữa con người với con người, giữa các cộng đồng người, giữa các tổ chức kinh tế, giữa các bộ phận hợp thành nền kinh tế, giữa con người với tổ chức kinh tế, giữa quốc gia với phần còn lại của thế giới nhằm mục tiêu xác lập các lợi ích kinh tế trong mối liên hệ với trình độ phát triển của lực lượng sản xuất và kiến trúc thượng tầng tương ứng của một giai đoạn phát triển xã hội nhất định là nội dung của khái niệm nào?", opts: { A: "Lợi ích kinh tế", B: "Quan hệ lợi ích kinh tế", C: "Lợi ích vật chất", D: "Quan hệ lợi ích tập thể" }, ans: "B" },
+      { n: 52, q: "Quan hệ nào dưới đây KHÔNG phải là biểu hiện của quan hệ lợi ích kinh tế?", opts: { A: "Quan hệ giữa một tổ chức kinh tế với một cá nhân trong tổ chức kinh tế đó", B: "Quan hệ giữa các chủ thể, các tổ chức, các bộ phận khác nhau hợp thành nền kinh tế", C: "Quan hệ giữa một tổ chức kinh tế với một cá nhân ngoài tổ chức kinh tế đó", D: "Quan hệ giữa một quốc gia với các quốc gia khác trên thế giới" }, ans: "C" },
+      { n: 53, q: "Quan hệ lợi ích kinh tế thống nhất với nhau vì...", opts: { A: "một chủ thể có thể trở thành bộ phận cấu thành của chủ thể khác do đó lợi ích của chủ thể này được thực hiện thì lợi ích của chủ thể khác cũng được thực hiện.", B: "các chủ thể hành động theo những phương thức khác nhau để thực hiện lợi ích của mình.", C: "các chủ thể cạnh tranh với nhau; ngăn cản, làm tổn hại đến lợi ích của chủ thể khác để thực hiện lợi ích của mình.", D: "một chủ thể càng thu được nhiều lợi ích kinh tế thì lợi ích của những chủ thể khác càng bị tổn hại." }, ans: "A" },
+      { n: 54, q: "Trường hợp nào dưới đây KHÔNG thể hiện sự thống nhất trong quan hệ lợi ích kinh tế?", opts: { A: "Doanh nghiệp hoạt động càng có hiệu quả, lợi ích doanh nghiệp càng được đảm bảo thì lợi ích của người lao động càng được thực hiện tốt", B: "Lợi ích của người lao động càng được thực hiện tốt thì người lao động càng tích cực làm việc và từ đó lợi ích của doanh nghiệp càng được thực hiện tốt.", C: "Người sử dụng lao động luôn tìm cách cắt giảm tới mức thấp nhất các khoản chi phí, trong đó có tiền lương của người lao động để tăng lợi nhuận.", D: "Doanh nghiệp cải tiến kĩ thuật, nâng cao chất lượng sản phẩm, thu được nhiều lợi nhuận thì nền kinh tế, đất nước càng phát triển." }, ans: "C" },
+      { n: 55, q: "Khi nào thì quan hệ lợi ích kinh tế giữa doanh nghiệp và xã hội thống nhất với nhau?", opts: { A: "Doanh nghiệp làm hàng giả, buôn lậu, trốn thuế", B: "Doanh nghiệp cải tiến kĩ thuật, nâng cao chất lượng sản phẩm", C: "Có các chính sách cản trở sự phát triển của doanh nghiệp", D: "Doanh nghiệp xả thải gây ô nhiễm môi trường" }, ans: "B" },
+      { n: 56, q: "Khi các chủ thể kinh tế hành động theo những phương thức khác nhau để thực hiện các lợi ích của mình, sự khác nhau đó đến mức đối lập thì trở thành...", opts: { A: "hợp tác.", B: "mâu thuẫn.", C: "thống nhất.", D: "cạnh tranh." }, ans: "B" },
+      { n: 57, q: "Vì lợi ích của mình, các cá nhân hay doanh nghiệp có thể làm hàng giả, buôn lậu, trốn thuế. Khi đó, quan hệ lợi ích của cá nhân, doanh nghiệp và lợi ích của xã hội như thế nào?", opts: { A: "Mâu thuẫn với nhau", B: "Thống nhất với nhau", C: "Độc lập với nhau", D: "Hợp tác với nhau" }, ans: "A" },
+      { n: 58, q: "Trong trường hợp có mâu thuẫn về quan hệ lợi ích kinh tế, khi chủ doanh nghiệp càng thu được nhiều lợi nhuận thì...", opts: { A: "lợi ích kinh tế của người tiêu dùng, của xã hội càng được đảm bảo", B: "lợi ích kinh tế của người tiêu dùng, của xã hội càng bị tổn hại", C: "lợi ích kinh tế của người tiêu dùng, của xã hội càng gia tăng", D: "lợi ích kinh tế của người tiêu dùng, của xã hội vẫn như cũ" }, ans: "B" },
+      { n: 59, q: "Trong các hình thức lợi ích kinh tế, lợi ích nào là cơ sở, nền tảng của các lợi ích khác?", opts: { A: "Lợi ích cá nhân", B: "Lợi ích của nhóm", C: "Lợi ích tập thể", D: "Lợi ích" }, ans: "A" },
+      { n: 60, q: "Các nhân tố ảnh hưởng đến quan hệ lợi ích kinh tế là", opts: { A: "trình độ phát triển của lực lượng sản xuất; địa vị của chủ thể trong quan hệ sản xuất xã hội; chính sách phân phối thu nhập của nhà nước; hội nhập kinh tế quốc tế.", B: "trình độ phát triển của quan hệ sản xuất; địa vị của chủ thể trong quan hệ quản lí; chính sách phân phối thu nhập của nhà nước; hội nhập kinh tế quốc tế.", C: "địa vị của chủ thể trong quan hệ quản lí; trình độ phát triển của nền kinh tế thị trường; kế hoạch sản xuất kinh doanh của doanh nghiệp; hội nhập kinh tế quốc tế.", D: "trình độ phát triển của quan hệ sản xuất; nguồn nhân lực; chính sách giải quyết việc làm của nhà nước; chính sách đối ngoại." }, ans: "A" },
+      { n: 61, q: "Yếu tố ảnh hưởng đến lợi ích kinh tế của các chủ thể sản xuất kinh doanh trên thị trường nội địa khi cạnh tranh với hàng hoá nước ngoài là...", opts: { A: "hội nhập kinh tế quốc tế.", B: "trình độ phát triển của lực lượng sản xuất.", C: "địa vị của chủ thể trong hệ thống quan hệ sản xuất xã hội", D: "chính sách phân phối thu nhập của nhà nước." }, ans: "A" },
+      { n: 62, q: "Quan hệ nào dưới đây không phải là quan hệ lợi ích kinh tế cơ bản trong nền kinh tế thị trường?", opts: { A: "Quan hệ lợi ích giữa người lao động và người sử dụng lao động", B: "Quan hệ lợi ích giữa những người sử dụng lao động", C: "Quan hệ lợi ích giữa các lợi ích tinh thần của con người", D: "Quan hệ giữa những người lao động" }, ans: "C" },
+      { n: 63, q: "Khẳng định nào dưới đây là đúng khi nói về vai trò của lợi ích xã hội đối với lợi ích cá nhân?", opts: { A: "Lợi ích xã hội đóng vai trò định hướng cho lợi ích cá nhân và các hoạt động thực hiện lợi ích cá nhân", B: "Lợi ích xã hội đóng vai trò quyết định cho lợi ích cá nhân và các hoạt động thực hiện lợi ích cá nhân", C: "Lợi ích xã hội đóng vai trò giám sát cho lợi ích cá nhân và các hoạt động thực hiện lợi ích cá nhân.", D: "Lợi ích xã hội độc lập, tách biệt với lợi ích cá nhân và các hoạt động thực hiện lợi ích cá nhân" }, ans: "A" },
+      { n: 64, q: "Khi bán sức lao động, người lao động nhận được tiền lương (hay tiền công) và chịu sự quản lí, điều hành của người sử dụng lao động là nội dung thể hiện cho quan hệ lợi ích kinh tế nào dưới đây?", opts: { A: "Quan hệ lợi ích giữa người lao động và người sử dụng lao động", B: "Quan hệ lợi ích giữa những người sử dụng lao động", C: "Quan hệ giữa lợi ích cá nhân, lợi ích nhóm và lợi ích xã hội", D: "Quan hệ giữa lợi ích giữa những người lao động" }, ans: "A" },
+      { n: 65, q: "Lợi ích kinh tế của người sử dụng lao động thu được trong quá trình kinh doanh là...", opts: { A: "chi phí", B: "lợi nhuận", C: "đầu tư", D: "quy mô" }, ans: "B" },
+      { n: 66, q: "Khi bán sức lao động của mình cho người sử dụng lao động, lợi ích kinh tế của người lao động là", opts: { A: "lãi suất", B: "thu nhập", C: "chi phí", D: "lợi nhuận" }, ans: "B" },
+      { n: 67, q: "Điều kiện quan trọng để thực hiện lợi ích kinh tế giữa người lao động và người sử dụng lao động là...", opts: { A: "gia tăng sự cạnh tranh trong quan hệ lợi ích giữa hai bên", B: "tạo lập sự thống nhất trong quan hệ lợi ích giữa hai bên", C: "gia tăng mâu thuẫn trong quan hệ lợi ích giữa hai bên", D: "giảm tiền lương của người lao động, tăng lợi nhuận của người sử dụng lao động" }, ans: "B" },
+      { n: 68, q: "Vì lợi ích của mình, người sử dụng lao động luôn tìm cách cắt giảm tới mức thấp nhất các khoản chi phí, trong đó có tiền lương của người lao động để tăng lợi nhuận. Điều này làm cho quan hệ lợi ích giữa người sử dụng lao động và người lao động như thế nào?", opts: { A: "Mâu thuẫn với nhau", B: "Thống nhất với nhau", C: "Hợp tác với nhau", D: "Đồng thuận với nhau" }, ans: "A" },
+      { n: 69, q: "Công đoàn là tổ chức quan trọng nhất bảo vệ quyền lợi của...", opts: { A: "doanh nghiệp", B: "người sử dụng lao động", C: "người lao động", D: "công ty" }, ans: "C" },
+      { n: 70, q: "Nghiệp đoàn là tổ chức bảo vệ quyền lợi của", opts: { A: "lao động làm thuê", B: "người sử dụng lao động", C: "người lao động", D: "công nhân trong nhà máy" }, ans: "B" },
+      { n: 71, q: "Trong cơ chế thị trường, những người sử dụng lao động vừa là đối tác, vừa là đối thủ của nhau là sự thể hiện quan hệ lợi ích của các chủ thể nào dưới đây?", opts: { A: "Quan hệ lợi ích giữa người lao động và người sử dụng lao động", B: "Quan hệ lợi ích giữa những người sử dụng lao động", C: "Quan hệ giữa lợi ích cá nhân, lợi ích nhóm và lợi ích xã hội", D: "Quan hệ giữa lợi ích giữa những người lao động" }, ans: "B" },
+      { n: 72, q: "Nếu có nhiều người bán sức lao động, người lao động phải cạnh tranh với nhau là sự thể hiện quan hệ lợi ích giữa các chủ thể nào dưới đây?", opts: { A: "Quan hệ lợi ích giữa người lao động và người sử dụng lao động", B: "Quan hệ lợi ích giữa những người sử dụng lao động", C: "Quan hệ giữa lợi ích cá nhân, lợi ích nhóm và lợi ích xã hội", D: "Quan hệ lợi ích giữa những người lao động" }, ans: "D" },
+      { n: 73, q: "Các cá nhân, tổ chức hoạt động trong cùng ngành, cùng lĩnh vực, liên kết với nhau trong hành động để thực hiện tốt hơn lợi ích riêng (lợi ích cá nhân, tổ chức) của họ hình thành nên...", opts: { A: "“lợi ích nhóm”", B: "“lợi ích tập thể”", C: "“lợi ích xã hội”", D: "“lợi ích cá nhân”" }, ans: "A" },
+      { n: 74, q: "Các cá nhân, tổ chức hoạt động trong các ngành, lĩnh vực khác nhau nhưng có mối liên hệ với nhau, liên kết với nhau trong hành động để thực hiện tốt hơn lợi ích riêng của mình hình thành nên...", opts: { A: "“đồng lợi ích”", B: "“nhóm lợi ích”", C: "“tổng lợi ích”", D: "“lợi ích nhóm”" }, ans: "B" },
+      { n: 75, q: "Các cá nhân, tổ chức nào dưới đây không phải là biểu hiện của lợi ích nhóm?", opts: { A: "Các hiệp hội ngành nghề", B: "Mô hình liên kết giữa doanh nghiệp kinh doanh bất động sản - ngân hàng thương mại - người mua nhà", C: "Các nhóm dân cư chung một số lợi ích theo vùng, theo sở thích", D: "Các tổ chức chính trị-xã hội" }, ans: "B" },
+      { n: 76, q: "Các cá nhân, tổ chức nào dưới đây là biểu hiện của nhóm lợi ích?", opts: { A: "Các hiệp hội ngành nghề", B: "Mô hình liên kết giữa “4 nhà” trong nông nghiệp: nhà nông - nhà doanh nghiệp - nhà khoa học - nhà nước", C: "Các nhóm dân cư chung một số lợi ích theo vùng, theo sở thích", D: "Các tổ chức chính trị-xã hội" }, ans: "B" },
+      { n: 77, q: "Khẳng định nào dưới đây là đúng khi nói về phương thức thực hiện lợi ích kinh tế trong các quan hệ lợi ích chủ yếu của nền kinh tế thị trường định hướng xã hội chủ nghĩa?", opts: { A: "Thực hiện lợi ích kinh tế theo nguyên tắc thị trường; theo chính sách của nhà nước và vai trò của các tổ chức xã hội", B: "Thực hiện lợi ích kinh tế theo các nguyên tắc của thị trường, chính sách của doanh nghiệp và vai trò của doanh nghiệp", C: "Thực hiện lợi ích kinh tế theo chính sách của nhà nước và vai trò của các tổ chức xã hội, không theo nguyên tắc thị trường", D: "Thực hiện lợi ích kinh tế theo nguyên tắc thị trường; không theo chính sách của nhà nước và vai trò của các tổ chức xã hội" }, ans: "A" },
+      { n: 78, q: "Yếu tố đảm bảo sự hài hoà lợi ích kinh tế trong nền kinh tế thị trường định hướng xã hội chủ nghĩa là...", opts: { A: "kinh tế thị trường và sự can thiệp của doanh nghiệp", B: "kinh tế thị trường và sự can thiệp của nhà nước", C: "kinh tế thị trường thuần tuý", D: "dân cư, tập thể, người lao động" }, ans: "B" },
+      { n: 79, q: "Vai trò của nhà nước trong việc bảo đảm hài hoà các quan hệ lợi ích không thể hiện ở nội dung nào dưới đây?", opts: { A: "Bảo vệ lợi ích hợp pháp, tạo môi trường thuận lợi cho hoạt động tìm kiếm lợi ích của các chủ thể kinh tế", B: "Gia tăng xung đột lợi ích giữa cá nhân - doanh nghiệp - xã hội", C: "Kiểm soát, ngăn ngừa các quan hệ lợi ích có ảnh hưởng tiêu cực đối với sự phát triển xã hội", D: "Giải quyết những mâu thuẫn trong quan hệ lợi ích kinh tế" }, ans: "B" },
+      { n: 80, q: "Nguyên tắc giải quyết mâu thuẫn giữa các lợi ích kinh tế là...", opts: { A: "đặt lợi ích của doanh nghiệp lên trên hết, khi có mâu thuẫn thì các bên tự hoà giải.", B: "đặt lợi ích của nhóm lên trên hết, không nhân nhượng và không có sự tham gia của các bên", C: "phải có sự tham gia của các bên liên quan, có nhân nhượng và đặt lợi ích của đất nước lên trên hết", D: "phải có sự tham gia của các bên liên quan, không nhân nhượng và đặt lợi ích của cá nhân lên trên hết." }, ans: "C" }
+    ];
+
+    const RAW_C6 = [
+      { n: 1, q: "Chủ thể nào sẽ được đặt vào vị trí trung tâm trong hội nhập kinh tế quốc tế của Việt Nam?", opts: { A: "Đội ngũ trí thức", B: "Nhà nước", C: "Doanh nghiệp", D: "Người dân" }, ans: "D" },
+      { n: 2, q: "Trong hội nhập quốc tế toàn diện, chủ thể nào sẽ là lực lượng nòng cốt?", opts: { A: "Doanh nghiệp và đội ngũ doanh nhân", B: "Người dân", C: "Nhà nước", D: "Đảng Cộng sản Việt Nam" }, ans: "A" },
+      { n: 3, q: "Trong hệ thống cơ cấu kinh tế, cơ cấu kinh tế giữ vị trí quan trọng nhất là?", opts: { A: "Cơ cấu vùng kinh tế", B: "Cơ cấu ngành kinh tế", C: "Cơ cấu thành phần kinh tế", D: "Cơ cấu nguồn lực kinh tế" }, ans: "B" },
+      { n: 4, q: "Cơ cấu kinh tế bao gồm...?", opts: { A: "Cơ cấu ngành, cơ cấu vùng và cơ cấu thành phần kinh tế", B: "Cơ cấu ngành, cơ cấu vùng và cơ cấu nguồn lực kinh tế", C: "Cơ cấu ngành, cơ cấu vùng và cơ cấu nguồn lực", D: "Cơ cấu nguồn lực, cơ cấu vùng và cơ cấu ngành kinh tế" }, ans: "A" },
+      { n: 5, q: "Mối quan hệ tỉ lệ giữa các ngành, các vùng và các thành phần kinh tế là nội dung khái niệm nào?", opts: { A: "Cơ cấu kinh tế", B: "Tăng trưởng kinh tế", C: "Phát triển kinh tế", D: "Biến đổi kinh tế" }, ans: "A" },
+      { n: 6, q: "Trong nền kinh tế tri thức, tri thức đóng vai trò là...", opts: { A: "Quan hệ sản xuất", B: "Lực lượng sản xuất trực tiếp", C: "Lực lượng sản xuất gián tiếp", D: "Vật chất" }, ans: "B" },
+      { n: 7, q: "Quá trình công nghiệp hóa ở các tư bản cổ điển diễn ra khoảng bao nhiêu năm?", opts: { A: "20-30 năm", B: "30 đến 40 năm", C: "40 đến 50 năm", D: "60 đến 80 năm" }, ans: "D" },
+      { n: 8, q: "Các nước công nghiệp mới (NICs) trung bình mất khoảng bao nhiêu năm để thực hiện quá trình CNH, HĐH?", opts: { A: "20-30 năm", B: "30 đến 40 năm", C: "40 đến 50 năm", D: "60 đến 80 năm" }, ans: "A" },
+      { n: 9, q: "Tiền đề của cuộc Cách mạng công nghiệp lần thứ nhất được phát triển trước hết trong lĩnh vực nào?", opts: { A: "Cơ khí", B: "Điện", C: "Hóa chất", D: "Dệt vải" }, ans: "D" },
+      { n: 10, q: "Cách mạng công nghiệp lần thứ nhất diễn ra vào khoảng thời gian nào?", opts: { A: "Từ giữa thế kỉ XVI đến giữa thế kỉ XVII", B: "Từ giữa thế kỉ XVII đến giữa thế kỉ XVIII", C: "Từ giữa thế kỉ XVIII đến giữa thế kỉ XIX", D: "Từ giữa thế kỉ XIX đến giữa thế kỉ XX" }, ans: "C" },
+      { n: 11, q: "Cách mạng công nghiệp lần thứ hai diễn ra vào khoảng thời gian nào?", opts: { A: "Từ giữa thế kỉ XVI đến giữa thế kỉ XVII", B: "Từ nửa cuối thế kỉ XVII đến giữa thế kỉ XVIII", C: "Từ nửa cuối thế kỉ XIX đến đầu thế kỉ XX", D: "Từ giữa thế kỉ XX đến đầu thế kỉ XXI" }, ans: "C" },
+      { n: 12, q: "Cách mạng công nghiệp lần thứ ba diễn ra vào khoảng thời gian nào?", opts: { A: "Từ nửa cuối thế kỉ XIX đến đầu thế kỉ XX", B: "Những năm cuối thập niên 40 của thế kỉ XX đến cuối thế kỉ XX", C: "Những năm cuối thập niên 50 của thế kỉ XX đến cuối thế kỉ XX", D: "Những năm cuối thập niên 60 của thế kỉ XX đến cuối thế kỉ XX" }, ans: "D" },
+      { n: 13, q: "Cách mạng công nghiệp lần thứ tư được đề cập vào năm nào?", opts: { A: "2010", B: "2011", C: "2012", D: "2014" }, ans: "B" },
+      { n: 14, q: "Công nghệ kỹ thuật số và internet đã tạo điều kiện để chuyển biến các nền kinh tế công nghiệp sang....", opts: { A: "nền kinh tế tri thức", B: "nền kinh tế số hóa", C: "nền kinh tế độc quyền", D: "nền kinh tế thị trường" }, ans: "A" },
+      { n: 15, q: "Điền từ ngữ thích hợp vào chỗ chấm: Cách mạng công nghiệp là những bước phát triển ...(1)... về chất trình độ của tư liệu lao động trên cơ sở những ...(2)... về kĩ thuật và công nghệ trong quá trình phát triển của nhân loại kéo theo sự thay đổi căn bản về phân công lao động xã hội cũng như tạo bước phát triển ...(3)... cao hơn hẳn nhờ áp dụng một cách phổ biến những tính năng mới trong kĩ thuật - công nghệ đó vào đời sống xã hội.", opts: { A: "(1) đột phá; (2) phát minh nhảy vọt; (3) cường độ lao động", B: "(1) đột phá; (2) phát minh nhảy vọt; (3) năng suất lao động", C: "(1) nhảy vọt; (2) phát minh đột phá; (3) cường độ lao động", D: "(1) nhảy vọt; (2) phát minh đột phá; (3) năng suất lao động" }, ans: "D" },
+      { n: 16, q: "Cách mạng công nghiệp lần thứ nhất khởi phát ở quốc gia nào?", opts: { A: "Anh", B: "Pháp", C: "Mỹ", D: "Đức" }, ans: "A" },
+      { n: 17, q: "Cách mạng công nghiệp lần thứ nhất diễn ra vào khoảng thời gian nào?", opts: { A: "Từ giữa thế kỉ XVI đến giữa thế kỉ XVII", B: "Từ giữa thế kỉ XVII đến đầu thế kỉ XVIII", C: "Từ giữa thế kỉ XVIII đến giữa thế kỉ XIX", D: "Từ giữa thế kỉ XIX đến đầu thế kỉ XX" }, ans: "C" },
+      { n: 18, q: "Tiền đề của cuộc Cách mạng công nghiệp lần thứ nhất được phát triển trước hết trong lĩnh vực nào?", opts: { A: "Dệt vải", B: "Cơ khí", C: "Tự động", D: "Hoá chất" }, ans: "A" },
+      { n: 19, q: "Chuyển từ lao động thủ công sang lao động sử dụng máy móc, thực hiện cơ giới hoá sản xuất bằng việc sử dụng năng lượng nước và hơi nước là nội dung cơ bản của cuộc cách mạng công nghiệp nào?", opts: { A: "Cách mạng công nghiệp lần thứ nhất", B: "Cách mạng công nghiệp lần thứ hai", C: "Cách mạng công nghiệp lần thứ ba", D: "Cách mạng công nghiệp lần thứ tư" }, ans: "A" },
+      { n: 20, q: "Cuộc cách mạng công nghiệp lần thứ nhất có đặc trưng nào?", opts: { A: "Sử dụng năng lượng nước và hơi nước để cơ khí hoá sản xuất", B: "Sử dụng năng lượng điện và động cơ điện để tạo ra dây chuyền sản xuất hàng loạt", C: "Sử dụng công nghệ thông tin và máy tính để tự động hoá sản xuất", D: "Liên kết giữa thế giới thực và ảo để thực hiện công việc thông minh và hiệu quả nhất" }, ans: "A" },
+      { n: 21, q: "C. Mác đã khái quát tính quy luật của cuộc Cách mạng công nghiệp lần thứ nhất qua ba giai đoạn phát triển lần lượt là...", opts: { A: "hiệp tác giản đơn, đại công nghiệp và công trường thủ công", B: "công trường thủ công, hiệp tác giản đơn và đại công nghiệp", C: "hiệp tác giản đơn, công trường thủ công và đại công nghiệp", D: "đại công nghiệp, hiệp tác giản đơn và công trường thủ công" }, ans: "C" },
+      { n: 22, q: "Cách mạng công nghiệp lần thứ hai diễn ra vào khoảng thời gian nào?", opts: { A: "Từ giữa thế kỉ XVI đến giữa thế kỉ XVII", B: "Từ nửa cuối thế kỉ XVII đến đầu thế kỉ XVIII", C: "Từ nửa cuối thế kỉ XIX đến đầu thế kỉ XX", D: "Từ giữa thế kỉ XIX đến cuối thế kỉ XX" }, ans: "C" },
+      { n: 23, q: "Điền từ ngữ thích hợp vào chỗ chấm: Nội dung của Cách mạng công nghiệp lần thứ hai được thể hiện ở việc sử dụng năng lượng ...(1)... và động cơ điện, để tạo ra các ...(2)... có tính chuyên môn hoá cao, chuyển nền sản xuất ...(3)... sang nền sản xuất điện - cơ khí và sang giai đoạn ...(4)... cục bộ trong sản xuất.", opts: { A: "(1) điện; (2) dây chuyền sản xuất; (3) cơ khí; (4) tự động hoá", B: "(1) nước; (2) dây chuyền sản xuất; (3) tự động hoá; (4) cơ khí", C: "(1) nước; (2) xí nghiệp sản xuất; (3) cơ khí; (4) tự động hoá", D: "(1) điện; (2) dây chuyền sản xuất; (3) thủ công; (4) tự động hoá" }, ans: "A" },
+      { n: 24, q: "Cuộc Cách mạng công nghiệp lần thứ hai có đặc trưng nào?", opts: { A: "Sử dụng năng lượng nước và hơi nước để cơ khí hoá sản xuất", B: "Sử dụng năng lượng điện và động cơ điện để tạo ra dây chuyền sản xuất hàng loạt", C: "Sử dụng công nghệ thông tin và máy tính để tự động hoá sản xuất", D: "Sử dụng trí tuệ nhân tạo, liên kết giữa thế giới thực và ảo để thực hiện công việc thông minh" }, ans: "B" },
+      { n: 25, q: "Cách mạng công nghiệp lần thứ ba bắt đầu vào khoảng thời gian nào?", opts: { A: "Những năm cuối thập niên 40 của thế kỉ XX đến cuối thế kỉ XX", B: "Những năm cuối thập niên 50 của thế kỉ XX đến cuối thế kỉ XX", C: "Những năm đầu thập niên 60 của thế kỉ XX đến cuối thế kỉ XX", D: "Những năm đầu thập niên 70 của thế kỉ XX đến cuối thế kỉ XX" }, ans: "C" },
+      { n: 26, q: "Đặc trưng cơ bản của cuộc Cách mạng công nghiệp lần thứ ba là", opts: { A: "sử dụng công nghệ thông tin và máy tính để tự động hoá sản xuất", B: "sử dụng năng lượng nước và hơi nước để cơ khí hoá sản xuất", C: "sử dụng năng lượng điện và động cơ điện để tạo ra dây chuyền sản xuất hàng loạt", D: "liên kết giữa thế giới thực và ảo để thực hiện công việc thông minh và hiệu quả nhất" }, ans: "A" },
+      { n: 27, q: "Internet ra đời vào khoảng thời gian nào của thế kỉ XX?", opts: { A: "Thập niên 60", B: "Thập niên 70", C: "Thập niên 80", D: "Thập niên 90" }, ans: "D" },
+      { n: 28, q: "Cách mạng công nghiệp lần thứ tư được đề cập lần đầu tiên tại Hội chợ triển lãm công nghệ Hannover (Cộng hoà liên bang Đức) vào năm nào?", opts: { A: "2010", B: "2011", C: "2012", D: "2013" }, ans: "B" },
+      { n: 29, q: "Cách mạng số, gắn với sự phát triển và phổ biến của internet kết nối vạn vật với nhau (Internet of Things - IoT) là cơ sở hình thành của cuộc cách mạng nào?", opts: { A: "Cách mạng công nghiệp lần thứ nhất", B: "Cách mạng công nghiệp lần thứ hai", C: "Cách mạng công nghiệp lần thứ ba", D: "Cách mạng công nghiệp lần thứ tư" }, ans: "D" },
+      { n: 30, q: "Cách mạng công nghiệp lần thứ tư có sự xuất hiện các công nghệ mới là", opts: { A: "công nghệ thông tin và máy tính", B: "trí tuệ nhân tạo, big data, in 3D,...", C: "động cơ điện, động cơ đốt trong,...", D: "ngành chế tạo ôtô, điện thoại,..." }, ans: "B" },
+      { n: 31, q: "Quá trình chuyển đổi nền sản xuất xã hội từ dựa trên lao động thủ công là chính sang nền sản xuất xã hội dựa chủ yếu trên lao động bằng máy móc nhằm tạo ra năng suất lao động xã hội cao là nội dung của khái niệm nào?", opts: { A: "Công nghiệp hoá", B: "Hiện đại hoá", C: "Tăng trưởng kinh tế", D: "Phát triển kinh tế" }, ans: "A" },
+      { n: 32, q: "Quốc gia nào dưới đây tiêu biểu cho mô hình công nghiệp hoá cổ điển?", opts: { A: "Anh", B: "Nhật Bản", C: "Hàn Quốc", D: "Đức" }, ans: "A" },
+      { n: 33, q: "Nguồn vốn chủ yếu để công nghiệp hoá ở các nước tư bản cổ điển không đến từ nguồn nào dưới đây?", opts: { A: "Khai thác lao động làm thuê", B: "Làm phá sản những người sản xuất nhỏ trong nông nghiệp", C: "Nhận viện trợ từ các quốc gia phát triển", D: "Xâm chiếm và cướp bóc thuộc địa" }, ans: "C" },
+      { n: 34, q: "Quá trình công nghiệp hoá ở các nước tư bản cổ điển diễn ra trung bình khoảng...", opts: { A: "10 đến 20 năm", B: "20 đến 30 năm", C: "40 đến 50 năm", D: "60 đến 80 năm" }, ans: "D" },
+      { n: 35, q: "Mô hình công nghiệp hoá kiểu Liên Xô bắt đầu vào khoảng thời gian nào và ở đâu?", opts: { A: "Đầu những năm 1930 ở Liên Xô", B: "Đầu những năm 1945 ở Liên Xô", C: "Đầu những năm 1930 ở Đông Âu", D: "Đầu những năm 1945 ở Đông Âu" }, ans: "A" },
+      { n: 36, q: "Con đường công nghiệp hoá kiểu Liên Xô thường ưu tiên phát triển ngành?", opts: { A: "nông nghiệp", B: "công nghiệp nặng", C: "dịch vụ", D: "công nghiệp nhẹ" }, ans: "B" },
+      { n: 37, q: "Quốc gia nào lựa chọn mô hình công nghiệp hoá rút ngắn?", opts: { A: "Anh", B: "Đức", C: "Liên Xô", D: "Hàn Quốc" }, ans: "D" },
+      { n: 38, q: "Quốc gia nào thuộc nhóm các nước công nghiệp mới (NICs)?", opts: { A: "Hoa Kỳ", B: "Singapore", C: "Việt Nam", D: "Trung Quốc" }, ans: "B" },
+      { n: 39, q: "Các nước công nghiệp mới (NICs) trung bình mất khoảng bao nhiêu năm để thực hiện thành công quá trình công nghiệp hoá, hiện đại hoá?", opts: { A: "10 đến 15 năm", B: "20 đến 30 năm", C: "30 đến 40 năm", D: "60 đến 80 năm" }, ans: "B" },
+      { n: 40, q: "Nhật Bản và các nước công nghiệp mới (NICs) đã sử dụng con đường nào để tiến hành công nghiệp hoá, hiện đại hoá?", opts: { A: "Đầu tư nghiên cứu, chế tạo và hoàn thiện dần từ trình độ thấp đến trình độ cao", B: "Tiếp nhận đầu tư công nghệ hiện đại từ các nước phát triển hơn", C: "Xây dựng chiến lược phát triển khoa học - công nghệ nhiều tầng, kết hợp cả công nghệ truyền thống và công nghệ hiện đại", D: "Thực hiện công nghiệp hoá tách rời với hiện đại hoá, ưu tiên đầu tư các ngành công nghiệp nặng" }, ans: "B" },
+      { n: 41, q: "Ngày nay, các nước đi sau muốn rút ngắn thời gian thực hiện quá trình công nghiệp hoá, hiện đại hoá cần chú ý...", opts: { A: "khai thác tốt lợi thế trong nước và tận dụng, tiếp thu những nguồn lực, thành tựu khoa học, công nghệ mới của các nước tiên tiến", B: "khai thác triệt để, tối đa các nguồn lực trong nước, không nên tiếp nhận chuyển giao công nghệ từ các nước khác", C: "chú trọng tiếp nhận chuyển giao công nghệ từ các nước tiên tiến, chỉ dựa vào nguồn lực từ các nước phát triển", D: "dựa vào nguồn lực vốn có của quốc gia, thực hiện các bước đi tuần tự từ công nghiệp hoá rồi đến hiện đại hoá" }, ans: "A" },
+      { n: 42, q: "Nội dung nào dưới đây KHÔNG thể hiện vai trò của cách mạng công nghiệp đối với sự phát triển?", opts: { A: "Thúc đẩy sự phát triển lực lượng sản xuất", B: "Thúc đẩy sự ra đời của các tổ chức độc quyền", C: "Thúc đẩy đổi mới phương thức quản trị phát triển", D: "Thúc đẩy hoàn thiện quan hệ sản xuất" }, ans: "B" },
+      { n: 43, q: "Công nghệ kĩ thuật số và internet đã tạo điều kiện để chuyển biến các nền kinh tế công nghiệp sang...", opts: { A: "nền kinh tế tri thức", B: "nền kinh tế số hoá", C: "nền kinh tế độc quyền", D: "nền kinh tế thị trường" }, ans: "A" },
+      { n: 44, q: "“Chính phủ điện tử” là khái niệm xuất hiện từ cuộc cách mạng công nghiệp lần thứ mấy?", opts: { A: "Lần thứ nhất", B: "Lần thứ hai", C: "Lần thứ ba", D: "Lần thứ tư" }, ans: "C" },
+      { n: 45, q: "“Đô thị thông minh” là khái niệm gắn với sự phát triển của cuộc cách mạng công nghiệp lần thứ mấy?", opts: { A: "Lần thứ nhất", B: "Lần thứ hai", C: "Lần thứ ba", D: "Lần thứ tư" }, ans: "D" },
+      { n: 46, q: "Nội dung nào sau đây KHÔNG phải là đặc điểm chủ yếu của quá trình công nghiệp hoá, hiện đại hoá ở Việt Nam?", opts: { A: "Công nghiệp hoá, hiện đại hoá theo định hướng xã hội chủ nghĩa, thực hiện mục tiêu “dân giàu, nước mạnh, dân chủ, công bằng, văn minh”", B: "Công nghiệp hoá, hiện đại hoá gắn với phát triển kinh tế tri thức", C: "Công nghiệp hoá, hiện đại hoá trong điều kiện kinh tế thị trường định hướng xã hội chủ nghĩa", D: "Công nghiệp hoá, hiện đại hoá trong bối cảnh hạn chế hợp tác, hội nhập kinh tế quốc tế" }, ans: "D" },
+      { n: 47, q: "Điền từ ngữ thích hợp vào chỗ chấm: Công nghiệp hoá, hiện đại hoá là quá trình chuyển đổi căn bản ...(1)..., các hoạt động sản xuất kinh doanh, dịch vụ và quản lí kinh tế - xã hội, từ sử dụng sức lao động ...(2)... là chính sang sử dụng một cách phổ biến sức lao động với ...(3)..., phương tiện, phương pháp tiên tiến hiện đại dựa trên sự phát triển của công nghiệp và tiến bộ khoa học - công nghệ, nhằm tạo ra ...(4)... xã hội cao.", opts: { A: "(1) toàn diện; (2) thủ công; (3) công nghệ; (4) năng suất lao động", B: "(1) chủ yếu; (2) thủ công; (3) khoa học; (4) năng suất lao động", C: "(1) toàn diện; (2) thủ công; (3) khoa học; (4) cường độ lao động", D: "(1) chủ yếu; (2) thủ công; (3) công nghệ; (4) cường độ lao động" }, ans: "A" },
+      { n: 48, q: "Quan điểm nào dưới đây KHÔNG đúng khi lí giải về tính tất yếu của quá trình công nghiệp hoá, hiện đại hoá ở nước ta?", opts: { A: "Công nghiệp hoá là quy luật phổ biến của sự phát triển lực lượng sản xuất xã hội đối với mọi quốc gia", B: "Công nghiệp hoá, hiện đại hoá giúp nước ta xây dựng cơ sở vật chất - kĩ thuật để quá độ lên chủ nghĩa xã hội từ một nước có nền kinh tế kém phát triển", C: "Công nghiệp hoá, hiện đại hoá làm cho khối liên minh công nhân, nông dân và trí thức ngày càng được tăng cường, củng cố; nâng cao vai trò lãnh đạo của giai cấp công nhân", D: "Công nghiệp hoá, hiện đại hoá để phát triển cơ chế kinh tế tập trung, quan liêu, bao cấp" }, ans: "D" },
+      { n: 49, q: "Trong nền kinh tế tri thức, tri thức đóng vai trò là...", opts: { A: "lực lượng sản xuất trực tiếp", B: "lực lượng sản xuất gián tiếp", C: "quan hệ sản xuất đặc trưng", D: "quan hệ sản xuất thứ yếu" }, ans: "A" },
+      { n: 50, q: "Nội dung nào dưới đây là đặc điểm chủ yếu của nền kinh tế tri thức?", opts: { A: "Các ngành kinh tế thủ công, dựa vào sức lao động của con người là chính, ngày càng tăng và chiếm đa số", B: "Học tập trở thành yêu cầu thường xuyên đối với mọi người và phát triển công nghiệp nặng trở thành nhiệm vụ trung tâm của xã hội", C: "Tri thức trở thành lực lượng sản xuất trực tiếp, là nguồn lực quan trọng hàng đầu, quyết định sự tăng trưởng - phát triển kinh tế", D: "Trí tuệ nhân tạo được ứng dụng rộng rãi trong mọi lĩnh vực và thiết lập được các mạng thông tin đa phương tiện phủ khắp nước" }, ans: "C" },
+      { n: 51, q: "Nội dung nào dưới đây không phải là đặc điểm chủ yếu của nền kinh tế tri thức?", opts: { A: "Công nghệ thông tin được ứng dụng rộng rãi trong mọi lĩnh vực và thiết lập được các mạng thông tin đa phương tiện phủ khắp nước", B: "Học tập trở thành yêu cầu thường xuyên đối với mọi người và phát triển con người trở thành nhiệm vụ trung tâm của xã hội", C: "Các ngành kinh tế dựa vào tri thức, dựa vào các thành tựu mới nhất của khoa học và công nghệ ngày càng tăng và chiếm đa số", D: "Các ngành kinh tế thủ công, dựa vào sức lao động của con người là chính ngày càng tăng và chiếm đa số" }, ans: "D" },
+      { n: 52, q: "Nội dung của công nghiệp hoá, hiện đại hoá ở Việt Nam là...", opts: { A: "tạo lập những điều kiện và thực hiện các nhiệm vụ để chuyển đổi nền sản xuất - xã hội lạc hậu sang nền sản xuất - xã hội hiện đại", B: "tăng cường nhận viện trợ và thực hiện các nhiệm vụ để chuyển đổi nền sản xuất - xã hội lạc hậu sang nền sản xuất - xã hội hiện đại", C: "tạo lập những điều kiện trong nước và tăng cường nhận viện trợ nước ngoài để chuyển đổi nền sản xuất - xã hội lạc hậu sang nền sản xuất - xã hội hiện đại", D: "tăng cường hợp tác, đầu tư quốc tế, từng bước hoàn thiện lực lượng sản xuất phù hợp với trình độ phát triển của quan hệ sản xuất" }, ans: "A" },
+      { n: 53, q: "Nhiệm vụ nào dưới đây không phải là nhiệm vụ cần thực hiện để chuyển đổi nền sản xuất - xã hội lạc hậu sang nền sản xuất - xã hội hiện đại ở nước ta?", opts: { A: "Đẩy mạnh ứng dụng những thành tựu của khoa học – công nghệ mới hiện đại", B: "Chuyển dịch cơ cấu kinh tế theo hướng hiện đại, hợp lí và hiệu quả", C: "Từng bước hoàn thiện lực lượng sản xuất phù hợp với trình độ phát triển của quan hệ sản xuất", D: "Sẵn sàng thích ứng với tác động của bối cảnh cuộc Cách mạng công nghiệp lần thứ tư" }, ans: "C" },
+      { n: 54, q: "Mối quan hệ tỉ lệ giữa các ngành, các vùng và các thành phần kinh tế là nội dung của khái niệm nào?", opts: { A: "Phát triển kinh tế", B: "Cơ cấu kinh tế", C: "Thành phần kinh tế", D: "Tăng trưởng kinh tế" }, ans: "B" },
+      { n: 55, q: "Cơ cấu kinh tế bao gồm", opts: { A: "cơ cấu ngành, cơ cấu vùng và cơ cấu nguồn lực kinh tế", B: "cơ cấu ngành, cơ cấu nguồn lực và cơ cấu thành phần kinh tế", C: "cơ cấu ngành, cơ cấu vùng và cơ cấu thành phần kinh tế", D: "cơ cấu nguồn lực, cơ cấu vùng và cơ cấu thành phần kinh tế" }, ans: "C" },
+      { n: 56, q: "Tiền đề của cuộc Cách mạng công nghiệp lần thứ nhất được phát triển trước hết trong lĩnh vực nào?", opts: { A: "Dệt vải", B: "Cơ khí", C: "Tự động", D: "Hoá chất" }, ans: "A" },
+      { n: 57, q: "Trong hệ thống cơ cấu kinh tế, cơ cấu giữ vị trí quan trọng nhất là...?", opts: { A: "cơ cấu ngành kinh tế", B: "cơ cấu vùng kinh tế", C: "cơ cấu nguồn lực kinh tế", D: "cơ cấu thành phần kinh tế" }, ans: "A" },
+      { n: 58, q: "Chuyển dịch cơ cấu ngành kinh tế theo hướng nào dưới đây được coi là hiện đại và hiệu quả?", opts: { A: "Tăng tỉ trọng ngành nông nghiệp và dịch vụ, giảm tỉ trọng ngành công nghiệp", B: "Tăng tỉ trọng ngành công nghiệp và dịch vụ, giảm tỉ trọng ngành nông nghiệp", C: "Tăng tỉ trọng ngành dịch vụ, giảm tỉ trọng ngành công nghiệp và nông nghiệp", D: "Tăng tỉ trọng ngành nông nghiệp, giảm tỉ trọng ngành công nghiệp và dịch vụ" }, ans: "B" },
+      { n: 59, q: "Nội dung nào dưới đây KHÔNG phải là yêu cầu cần đáp ứng của một cơ cấu kinh tế hợp lí, hiện đại và hiệu quả?", opts: { A: "Khai thác, phân bổ và phát huy hiệu quả các nguồn lực trong nước, thu hút có hiệu quả các nguồn lực bên ngoài để phát triển kinh tế - xã hội", B: "Phù hợp với cơ cấu kinh tế của tất cả các nước tiên tiến, hiện đại, có nền kinh tế phát triển cao trên thế giới", C: "Cho phép ứng dụng những thành tựu khoa học - công nghệ mới, hiện đại vào các ngành, các vùng và các lĩnh vực của nền kinh tế", D: "Phù hợp với xu thế phát triển chung của nền kinh tế và yêu cầu của toàn cầu hoá và hội nhập quốc tế" }, ans: "B" },
+      { n: 60, q: "Một trong những nội dung chủ yếu mà công nghiệp hoá, hiện đại hoá ở Việt Nam cần thực hiện để thích ứng với tác động của cuộc Cách mạng công nghiệp lần thứ tư là", opts: { A: "duy trì, củng cố khung pháp lí hiện tại để khẳng định vai trò quan trọng của Nhà nước về kinh tế", B: "hoàn thiện thể chế, xây dựng nền kinh tế dựa trên nền tảng đổi mới, sáng tạo", C: "hạn chế tối đa các nguồn lực của Nhà nước, của toàn dân để phục vụ cho nghiên cứu, triển khai, ứng dụng các thành tựu của cách mạng công nghiệp", D: "tập trung chủ yếu việc huy động, khai thác nguồn lực nước ngoài để phát triển nhanh chóng hạ tầng công nghệ thông tin và truyền thông" }, ans: "B" },
+      { n: 61, q: "Cơ cấu ngành kinh tế giữ vị trí quan trọng nhất trong hệ thống cơ cấu kinh tế vì...", opts: { A: "phản ánh trình độ phát triển của nền kinh tế và kết quả của quá trình thực hiện công nghiệp hoá, hiện đại hoá", B: "là biểu hiện duy nhất của cơ cấu kinh tế và là thước đo kết quả của quá trình thực hiện công nghiệp hoá, hiện đại hoá", C: "tập trung mọi nguồn lực của nền kinh tế và quyết định kết quả của quá trình thực hiện công nghiệp hoá, hiện đại hoá", D: "không bị ảnh hưởng bởi các cơ cấu kinh tế khác và quyết định kết quả của quá trình thực hiện công nghiệp hoá, hiện đại hoá." }, ans: "A" },
+      { n: 62, q: "Nhiệm vụ nào dưới đây không phải là nhiệm vụ mà công nghiệp hoá, hiện đại hoá ở nước ta cần thực hiện để ứng phó với những tác động tiêu cực của cuộc Cách mạng công nghiệp lần thứ tư?", opts: { A: "Huy động tối đa các nguồn vốn viện trợ từ nước ngoài", B: "Thực hiện chuyển đổi số nền kinh tế và quản trị xã hội", C: "Đẩy mạnh công nghiệp hoá, hiện đại hoá nông nghiệp, nông thôn", D: "Phát triển nguồn nhân lực đặc biệt là nguồn nhân lực chất lượng cao" }, ans: "A" },
+      { n: 63, q: "Nội dung nào có vai trò đặc biệt quan trọng trong quá trình thực hiện công nghiệp hoá, hiện đại hoá ở Việt Nam để thích ứng với tác động của cuộc Cách mạng công nghiệp lần thứ tư?", opts: { A: "Phát triển nguồn nhân lực đặc biệt là nguồn nhân lực chất lượng cao", B: "Thực hiện chuyển đổi số nền kinh tế và quản trị xã hội", C: "Xây dựng và phát triển hạ tầng kĩ thuật về công nghệ thông tin và truyền thông", D: "Đẩy mạnh công nghiệp hoá, hiện đại hoá nông nghiệp, nông thôn" }, ans: "A" },
+      { n: 64, q: "Một trong những giải pháp cơ bản nước ta cần thực hiện để nâng cao trình độ đào tạo, sử dụng nhân lực, nhân tài là...", opts: { A: "đổi mới mạnh mẽ và đồng bộ lĩnh vực giáo dục - đào tạo theo hướng coi trọng chất lượng, hiệu quả và coi trọng trang bị nội dung kiến thức cho người học...", B: "quy hoạch lại mạng lưới cơ sở giáo dục nghề nghiệp, giáo dục đại học gắn với quy hoạch phát triển kinh tế - xã hội và phát triển nguồn nhân lực", C: "thắt chặt đầu tư cho phát triển nguồn nhân lực đặc biệt là đầu tư cho lĩnh vực giáo dục - đào tạo", D: "tổ chức nghiên cứu khoa học và đào tạo phải thay đổi cơ bản phương thức hoạt động, tách rời giữa nghiên cứu, đào tạo với doanh nghiệp" }, ans: "B" },
+      { n: 65, q: "Nội dung nào dưới đây KHÔNG phải là giải pháp cơ bản nước ta cần thực hiện để nâng cao trình độ đào tạo, sử dụng nhân lực, nhân tài?", opts: { A: "Đổi mới mạnh mẽ và đồng bộ lĩnh vực giáo dục - đào tạo theo hướng coi trọng chất lượng, hiệu quả và coi trọng phát triển phẩm chất, năng lực của người học", B: "Quy hoạch lại mạng lưới cơ sở giáo dục nghề nghiệp, giáo dục đại học gắn với quy hoạch phát triển kinh tế - xã hội và phát triển nguồn nhân lực", C: "Tăng cường đầu tư cho phát triển nguồn nhân lực, trực tiếp nhất là đầu tư cho lĩnh vực giáo dục - đào tạo", D: "Tổ chức nghiên cứu khoa học và đào tạo phải thay đổi cơ bản phương thức hoạt động, tách rời giữa nghiên cứu, đào tạo với doanh nghiệp" }, ans: "D" },
+      { n: 66, q: "Điền từ ngữ thích hợp vào chỗ chấm: Hội nhập kinh tế quốc tế của một quốc gia là quá trình quốc gia đó thực hiện ...(1)... nền kinh tế của mình với nền kinh tế thế giới dựa trên sự ...(2)... lợi ích, đồng thời tuân thủ các ...(3)... quốc tế chung.", opts: { A: "(1) gắn kết, (2) chia sẻ, (3) chuẩn mực", B: "(1) hoà nhập, (2) hợp nhất, (3) chuẩn mực", C: "(1) gắn kết, (2) hợp nhất, (3) chuẩn mực", D: "(1) hoà nhập, (2) chia sẻ, (3) chuẩn mực" }, ans: "A" },
+      { n: 67, q: "Toàn cầu hoá trên phương diện nào dưới đây là xu thế nổi trội nhất, vừa là trung tâm vừa là cơ sở và cũng là động lực thúc đẩy toàn cầu hoá các lĩnh vực khác?", opts: { A: "Văn hoá", B: "Xã hội", C: "Chính trị", D: "Kinh tế" }, ans: "D" },
+      { n: 68, q: "Tác động tích cực của hội nhập kinh tế quốc tế đối với nước ta là...", opts: { A: "mở rộng thị trường, tiếp thu khoa học - công nghệ, vốn, chuyển dịch cơ cấu kinh tế trong nước; tạo cơ hội để nâng cao chất lượng nguồn nhân lực; thúc đẩy hội nhập của các lĩnh vực khác", B: "tạo cơ hội để nâng cao chất lượng nguồn nhân lực; thúc đẩy hội nhập của các lĩnh vực; có thể làm gia tăng sự phụ thuộc của nền kinh tế quốc gia vào thị trường bên ngoài", C: "mở rộng thị trường, tiếp thu khoa học - công nghệ, vốn, chuyển dịch cơ cấu kinh tế trong nước; làm gia tăng sự cạnh tranh gay gắt khiến nhiều doanh nghiệp và ngành kinh tế gặp khó khăn", D: "mở rộng thị trường, tiếp thu khoa học - công nghệ, vốn, chuyển dịch cơ cấu kinh tế trong nước; có thể dẫn đến phân phối không công bằng, có nguy cơ làm tăng khoảng cách giàu - nghèo và bất bình đẳng xã hội" }, ans: "A" },
+      { n: 69, q: "Một trong những tác động tiêu cực của hội nhập kinh tế quốc tế đối với nước ta là...", opts: { A: "tạo cơ hội để nâng cao chất lượng nguồn nhân lực", B: "tạo điều kiện để thúc đẩy hội nhập của các lĩnh vực văn hoá, chính trị, củng cố an ninh, quốc phòng", C: "mở rộng thị trường, tiếp thu khoa học - công nghệ, vốn, chuyển dịch cơ cấu kinh tế trong nước", D: "làm gia tăng sự phụ thuộc của nền kinh tế quốc gia vào thị trường bên ngoài" }, ans: "D" },
+      { n: 70, q: "Nội dung nào dưới đây không phải là tác động tích cực của hội nhập kinh tế quốc tế?", opts: { A: "Tạo điều kiện mở rộng thị trường, tiếp thu khoa học - công nghệ, vốn, chuyển dịch cơ cấu kinh tế trong nước", B: "Làm gia tăng sự cạnh tranh gay gắt khiến nhiều doanh nghiệp và ngành kinh tế gặp khó khăn", C: "Tạo điều kiện để thúc đẩy hội nhập của các lĩnh vực văn hoá, chính trị, củng cố an ninh quốc phòng", D: "Tạo cơ hội để nâng cao chất lượng nguồn nhân lực" }, ans: "B" },
+      { n: 71, q: "Nội dung nào dưới đây không phải là tác động tiêu cực của hội nhập kinh tế quốc tế?", opts: { A: "Làm gia tăng cạnh tranh gay gắt khiến nhiều doanh nghiệp và ngành kinh tế nước ta gặp khó khăn trong phát triển, thậm chí phá sản", B: "Làm gia tăng sự phụ thuộc của nền kinh tế quốc gia vào thị trường bên ngoài", C: "Tạo điều kiện để thúc đẩy hội nhập của các lĩnh vực văn hoá, chính trị, củng cố an ninh - quốc phòng", D: "Có thể tạo ra một số thách thức với quyền lực nhà nước, chủ quyền quốc gia" }, ans: "C" },
+      { n: 72, q: "Việt Nam gia nhập Hiệp hội các quốc gia Đông Nam Á (ASEAN) vào năm nào?", opts: { A: "1995", B: "1996", C: "1997", D: "1998" }, ans: "A" },
+      { n: 73, q: "Việt Nam tham gia Khu vực Thương mại tự do ASEAN (AFTA) vào năm nào?", opts: { A: "1995", B: "1996", C: "1997", D: "1998" }, ans: "B" },
+      { n: 74, q: "Việt Nam chính thức trở thành thành viên của Tổ chức Thương mại Thế giới (WTO) vào năm", opts: { A: "2004", B: "2005", C: "2006", D: "2007" }, ans: "D" },
+      { n: 75, q: "Nội dung “Xây dựng nền kinh tế tự chủ phải trên cơ sở làm chủ công nghệ và chủ động, tích cực hội nhập, đa dạng hoá thị trường, nâng cao khả năng thích ứng của nền kinh tế” được Đảng ta nêu rõ trong văn bản nào?", opts: { A: "Chiến lược phát triển kinh tế - xã hội 1991 - 2000", B: "Chiến lược phát triển kinh tế - xã hội 2001 – 2010", C: "Chiến lược phát triển kinh tế - xã hội 2011 - 2020", D: "Chiến lược phát triển kinh tế - xã hội 2021 - 2030" }, ans: "D" },
+      { n: 76, q: "Hội nhập kinh tế quốc tế mang tính tất yếu khách quan vì", opts: { A: "hội nhập kinh tế quốc tế là phương thức phát triển phổ biến của các nước", B: "hội nhập kinh tế quốc tế là xu hướng phát triển riêng của các nước lớn trên thế giới", C: "hội nhập kinh tế quốc tế góp phần hạn chế chủ quyền quốc gia của các nước kém phát triển", D: "hội nhập kinh tế quốc tế không phải là con đường giúp các nước kém phát triển khắc phục nguy cơ tụt hậu." }, ans: "A" },
+      { n: 77, q: "Nhận định nào dưới đây KHÔNG đúng khi nói về hội nhập kinh tế quốc tế?", opts: { A: "Hội nhập kinh tế quốc tế là phương thức phát triển phổ biến của các nước", B: "Hội nhập kinh tế quốc tế là xu hướng phát triển riêng của các nước lớn trên thế giới", C: "Hội nhập kinh tế quốc tế tạo ra cơ hội để các quốc gia giải quyết những vấn đề toàn cầu đã và đang xuất hiện ngày càng nhiều", D: "Hội nhập kinh tế quốc tế là con đường có thể giúp cho các nước đang và kém phát triển thu hẹp khoảng cách với các nước tiên tiến" }, ans: "B" },
+      { n: 78, q: "Đối với các nước đang và kém phát triển thì hội nhập kinh tế quốc tế càng trở nên cần thiết, vì hội nhập kinh tế quốc tế...", opts: { A: "là cơ hội để các nước này tiếp cận và sử dụng được các nguồn lực bên ngoài như tài chính, khoa học - công nghệ, kinh nghiệm của các nước cho phát triển", B: "có thể làm gia tăng sự phụ thuộc của nền kinh tế quốc gia vào thị trường bên ngoài", C: "tạo ra khoảng cách ngày càng xa giữa các nước phát triển với các nước đang và kém phát triển", D: "tạo điều kiện để các nước này tranh thủ nguồn viện trợ từ các nước phát triển trên thế giới" }, ans: "A" },
+      { n: 79, q: "Khẳng định nào dưới đây là đúng khi nói về hội nhập kinh tế quốc tế?", opts: { A: "Chỉ những nước phát triển mới đủ điều kiện tham gia hội nhập kinh tế quốc tế", B: "Các nước đang và kém phát triển không nên tham gia hội nhập kinh tế quốc tế", C: "Hội nhập kinh tế quốc tế là xu hướng chung của tất cả các nước trên thế giới", D: "Hội nhập kinh tế quốc tế là xu hướng riêng của các nước đang và kém phát triển" }, ans: "C" },
+      { n: 80, q: "Nội dung của hội nhập kinh tế quốc tế ở nước ta là...", opts: { A: "chuẩn bị các điều kiện để thực hiện hội nhập hiệu quả, thành công và thực hiện đa phương hoá các quan hệ đối ngoại", B: "chuẩn bị các điều kiện để thực hiện hội nhập hiệu quả, thành công và thực hiện đa dạng các hình thức, các mức độ hội nhập kinh tế quốc tế", C: "đa phương hoá các quan hệ đối ngoại và thực hiện các hình thức, các mức độ hội nhập kinh tế quốc tế", D: "thực hiện các hình thức, các mức độ hội nhập kinh tế quốc tế và phát huy nội lực" }, ans: "B" },
+      { n: 81, q: "Tiến trình hội nhập kinh tế quốc tế được chia thành các mức độ cơ bản từ thấp đến cao là...", opts: { A: "Thoả thuận thương mại ưu đãi (PTA), Khu vực mậu dịch tự do (FTA), Liên minh thuế quan (CU), Thị trường chung (hay thị trường duy nhất), Liên minh kinh tế - tiền tệ,...", B: "Khu vực mậu dịch tự do (FTA), Thoả thuận thương mại ưu đãi (PTA), Liên minh thuế quan (CU), Thị trường chung (hay thị trường duy nhất), Liên minh kinh tế - tiền tệ,...", C: "Liên minh thuế quan (CU), Thoả thuận thương mại ưu đãi (PTA), Khu vực mậu dịch tự do (FTA), Thị trường chung (hay thị trường duy nhất), Liên minh kinh tế - tiền tệ,...", D: "Khu vực mậu dịch tự do (FTA), Liên minh thuế quan (CU), Thị trường chung (hay thị trường duy nhất), Thoả thuận thương mại ưu đãi (PTA), Liên minh kinh tế - tiền tệ,..." }, ans: "A" },
+      { n: 82, q: "Nội dung nào dưới đây không phải là biện pháp mà nước ta cần thực hiện để xây dựng thành công nền kinh tế độc lập, tự chủ đi đôi với tích cực và chủ động hội nhập kinh tế quốc tế?", opts: { A: "Hoàn thiện, bổ sung đường lối chung và đường lối kinh tế, xây dựng và phát triển đất nước", B: "Tăng cường mối quan hệ hợp tác với các nước phát triển trên thế giới bằng mọi giá", C: "Đẩy mạnh quan hệ kinh tế đối ngoại và chủ động hội nhập kinh tế quốc tế", D: "Tăng cường năng lực cạnh tranh của nền kinh tế bằng đổi mới, hoàn thiện thể chế kinh tế, hành chính" }, ans: "B" },
+      { n: 83, q: "Chủ thể nào sẽ được đặt vào vị trí trung tâm trong tiến trình hội nhập kinh tế quốc tế của nước ta?", opts: { A: "Nhà nước", B: "Người dân", C: "Đội ngũ trí thức", D: "Doanh nghiệp" }, ans: "B" },
+      { n: 84, q: "Trong hội nhập quốc tế toàn diện, chủ thể nào được xem là lực lượng nòng cốt?", opts: { A: "Nhà nước", B: "Người dân", C: "Doanh nghiệp và đội ngũ doanh nhân", D: "Doanh nghiệp và đội ngũ trí thức" }, ans: "C" },
+      { n: 85, q: "Điền từ ngữ thích hợp vào chỗ chấm: Nền kinh tế độc lập, tự chủ là nền kinh tế không bị ...(1)..., phụ thuộc vào nước khác, người khác hoặc vào một tổ chức kinh tế nào đó về đường lối, chính sách phát triển, không bị bất cứ ai dùng những điều kiện kinh tế, tài chính, thương mại, viện trợ... để ...(2)..., khống chế làm tổn hại ...(3)... quốc gia và ...(4)... cơ bản của dân tộc.", opts: { A: "(1) khống chế; (2) áp đặt; (3) lợi ích; (4) chủ quyền", B: "(1) lệ thuộc; (2) chi phối; (3) chủ quyền; (4) lợi ích", C: "(1) lệ thuộc; (2) áp đặt; (3) chủ quyền; (4) lợi ích", D: "(1) khống chế; (2) chi phối; (3) lợi ích; (4) chủ quyền" }, ans: "C" },
+      { n: 86, q: "Nhiệm vụ nào được coi là nhiệm vụ trọng tâm nhằm xây dựng nền kinh tế độc lập, tự chủ, xây dựng cơ sở vật chất cho chủ nghĩa xã hội, giúp Việt Nam đi tắt, đón đầu, tránh nguy cơ tụt hậu xa hơn về kinh tế so với các nước khác?", opts: { A: "Đẩy mạnh quan hệ kinh tế đối ngoại và chủ động hội nhập kinh tế quốc tế", B: "Đẩy mạnh công nghiệp hoá, hiện đại hoá đất nước", C: "Kết hợp chặt chẽ kinh tế với quốc phòng, an ninh và đối ngoại trong hội nhập quốc tế", D: "Đổi mới, hoàn thiện thể chế kinh tế, hành chính để tăng cường năng lực cạnh tranh của nền kinh tế" }, ans: "B" }
+    ];
+
+    const ALL_QUESTIONS = [
+      ...RAW_C5.map(item => ({ ...item, id: `c5-${item.n}`, chapter: 5 })),
+      ...RAW_C6.map(item => ({ ...item, id: `c6-${item.n}`, chapter: 6 }))
+    ];
+
+    const STORAGE_KEY = "ktct_c5_c6_review_v1";
+
+    let state = {
+      chapter: "all",
+      mode: "practice",
+      filter: "all",
+      search: "",
+      order: ALL_QUESTIONS.map(q => q.id),
+      currentIdx: 0,
+      answers: {},     // id -> "A" | "B" | "C" | "D"
+      starred: {},     // id -> true
+      examSubmitted: false
+    };
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && Array.isArray(saved.order) && saved.order.length === ALL_QUESTIONS.length) {
+          state = { ...state, ...saved };
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function getFilteredQuestions() {
+      const qMap = new Map(ALL_QUESTIONS.map(q => [q.id, q]));
+      const kw = state.search.trim().toLowerCase();
+
+      return state.order
+        .map(id => qMap.get(id))
+        .filter(q => {
+          if (!q) return false;
+          if (state.chapter !== "all" && String(q.chapter) !== String(state.chapter)) return false;
+
+          const chosen = state.answers[q.id];
+          const isWrong = chosen && chosen !== q.ans;
+          if (state.filter === "wrong" && !isWrong) return false;
+          if (state.filter === "unanswered" && chosen) return false;
+          if (state.filter === "starred" && !state.starred[q.id]) return false;
+
+          if (kw) {
+            const hay = `${q.q} ${Object.values(q.opts).join(" ")}`.toLowerCase();
+            if (!hay.includes(kw)) return false;
+          }
+          return true;
+        });
+    }
+
+    function updateStats() {
+      const scope = state.chapter === "all"
+        ? ALL_QUESTIONS
+        : ALL_QUESTIONS.filter(q => String(q.chapter) === String(state.chapter));
+
+      let answeredCount = 0;
+      let correctCount = 0;
+      scope.forEach(q => {
+        const c = state.answers[q.id];
+        if (c) {
+          answeredCount++;
+          if (c === q.ans) correctCount++;
+        }
+      });
+
+      document.getElementById("stat-progress").textContent = `Đã làm: ${answeredCount}/${scope.length}`;
+      document.getElementById("stat-score").textContent = `Đúng: ${correctCount}`;
+    }
+
+    function render() {
+      saveState();
+      updateStats();
+
+      document.querySelectorAll("#chapter-tabs button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.chapter === state.chapter);
+      });
+      document.querySelectorAll("#mode-tabs button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mode === state.mode);
+      });
+
+      const isExam = state.mode === "exam";
+      document.getElementById("submit-exam-btn").style.display = isExam ? "inline-block" : "none";
+
+      const summaryEl = document.getElementById("summary-box");
+      if (isExam && state.examSubmitted) {
+        const scope = state.chapter === "all"
+          ? ALL_QUESTIONS
+          : ALL_QUESTIONS.filter(q => String(q.chapter) === String(state.chapter));
+        const correct = scope.filter(q => state.answers[q.id] === q.ans).length;
+        const pct = ((correct / scope.length) * 100).toFixed(1);
+        summaryEl.classList.add("show");
+        summaryEl.innerHTML = `
+          <strong>Kết quả bài làm (${state.chapter === "all" ? "Tất cả" : "Chương " + state.chapter}):</strong>
+          Đạt <strong>${correct}/${scope.length}</strong> câu (<strong>${pct}%</strong>).
+          Nhấn vào các ô màu đỏ ở danh sách bên phải để xem lại câu sai.
+        `;
+      } else {
+        summaryEl.classList.remove("show");
+      }
+
+      const list = getFilteredQuestions();
+      const qArea = document.getElementById("question-area");
+      const gridEl = document.getElementById("q-grid");
+
+      if (list.length === 0) {
+        qArea.innerHTML = `
+          <div class="question-card">
+            <p class="q-text">Không tìm thấy câu hỏi nào phù hợp với bộ lọc hiện tại.</p>
+            <button onclick="resetFilters()">Xóa bộ lọc</button>
+          </div>`;
+        gridEl.innerHTML = "";
+        return;
+      }
+
+      if (state.currentIdx >= list.length) state.currentIdx = 0;
+      const currentQ = list[state.currentIdx];
+      const chosen = state.answers[currentQ.id] || null;
+      const revealAnswer = (state.mode === "practice" && !!chosen) || (state.mode === "exam" && state.examSubmitted);
+
+      let optionsHtml = "";
+      ["A", "B", "C", "D"].forEach(key => {
+        const text = currentQ.opts[key];
+        let cls = "option-item";
+        if (chosen === key) cls += " selected";
+        if (revealAnswer) {
+          if (key === currentQ.ans) cls += " correct";
+          else if (chosen === key && key !== currentQ.ans) cls += " wrong";
+        }
+        optionsHtml += `
+          <button class="${cls}" data-opt="${key}" ${revealAnswer && state.mode === "practice" ? "" : ""}>
+            <span class="option-key">${key}</span>
+            <span>${text}</span>
+          </button>
+        `;
+      });
+
+      let feedbackHtml = "";
+      if (revealAnswer) {
+        if (chosen === currentQ.ans) {
+          feedbackHtml = `<div class="feedback-box show ok"><strong>Chính xác!</strong> Đáp án đúng là <strong>${currentQ.ans}</strong>.</div>`;
+        } else if (chosen) {
+          feedbackHtml = `<div class="feedback-box show bad"><strong>Chưa chính xác.</strong> Bạn chọn <strong>${chosen}</strong> — Đáp án đúng là <strong>${currentQ.ans}</strong>.</div>`;
+        } else {
+          feedbackHtml = `<div class="feedback-box show info">Chưa chọn đáp án — Đáp án đúng là <strong>${currentQ.ans}</strong>.</div>`;
+        }
+      }
+
+      const isStarred = !!state.starred[currentQ.id];
+      qArea.innerHTML = `
+        <div class="question-card">
+          <div class="q-meta">
+            <span class="q-badge">Chương ${currentQ.chapter} • Câu ${currentQ.n} (${state.currentIdx + 1}/${list.length})</span>
+            <button class="star-btn ${isStarred ? "starred" : ""}" id="star-btn">${isStarred ? "★ Đã đánh dấu" : "☆ Đánh dấu"}</button>
+          </div>
+          <div class="q-text">${currentQ.q}</div>
+          <div class="options">${optionsHtml}</div>
+          ${feedbackHtml}
+          <div class="q-nav">
+            <button id="prev-btn" ${state.currentIdx === 0 ? "disabled" : ""}>← Câu trước</button>
+            <button id="next-btn" ${state.currentIdx === list.length - 1 ? "disabled" : ""}>Câu tiếp →</button>
+          </div>
+        </div>
+      `;
+
+      qArea.querySelectorAll(".option-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const opt = btn.dataset.opt;
+          if (state.mode === "exam" && state.examSubmitted) return;
+          state.answers[currentQ.id] = opt;
+          render();
+        });
+      });
+
+      document.getElementById("star-btn").addEventListener("click", () => {
+        if (state.starred[currentQ.id]) delete state.starred[currentQ.id];
+        else state.starred[currentQ.id] = true;
+        render();
+      });
+
+      document.getElementById("prev-btn").addEventListener("click", () => {
+        if (state.currentIdx > 0) {
+          state.currentIdx--;
+          render();
+        }
+      });
+
+      document.getElementById("next-btn").addEventListener("click", () => {
+        if (state.currentIdx < list.length - 1) {
+          state.currentIdx++;
+          render();
+        }
+      });
+
+      gridEl.innerHTML = list.map((item, idx) => {
+        const ans = state.answers[item.id];
+        let cls = "grid-btn";
+        if (idx === state.currentIdx) cls += " current";
+        if (state.mode === "practice" && ans) {
+          cls += ans === item.ans ? " g-correct" : " g-wrong";
+        } else if (state.mode === "exam") {
+          if (state.examSubmitted && ans) cls += ans === item.ans ? " g-correct" : " g-wrong";
+          else if (ans) cls += " g-answered";
+        }
+        return `<button class="${cls}" data-idx="${idx}" title="Chương ${item.chapter} - Câu ${item.n}">${item.n}</button>`;
+      }).join("");
+
+      gridEl.querySelectorAll(".grid-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.currentIdx = Number(btn.dataset.idx);
+          render();
+        });
+      });
+    }
+
+    function resetFilters() {
+      state.chapter = "all";
+      state.filter = "all";
+      state.search = "";
+      state.currentIdx = 0;
+      document.getElementById("filter-select").value = "all";
+      document.getElementById("search-input").value = "";
+      render();
+    }
+
+    document.querySelectorAll("#chapter-tabs button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.chapter = btn.dataset.chapter;
+        state.currentIdx = 0;
+        render();
+      });
+    });
+
+    document.querySelectorAll("#mode-tabs button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.mode = btn.dataset.mode;
+        if (state.mode === "practice") state.examSubmitted = false;
+        render();
+      });
+    });
+
+    document.getElementById("filter-select").addEventListener("change", e => {
+      state.filter = e.target.value;
+      state.currentIdx = 0;
+      render();
+    });
+
+    document.getElementById("search-input").addEventListener("input", e => {
+      state.search = e.target.value;
+      state.currentIdx = 0;
+      render();
+    });
+
+    document.getElementById("shuffle-btn").addEventListener("click", () => {
+      for (let i = state.order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.order[i], state.order[j]] = [state.order[j], state.order[i]];
+      }
+      state.currentIdx = 0;
+      render();
+    });
+
+    document.getElementById("submit-exam-btn").addEventListener("click", () => {
+      state.examSubmitted = true;
+      render();
+    });
+
+    document.getElementById("reset-btn").addEventListener("click", () => {
+      if (confirm("Xóa toàn bộ câu trả lời và đánh dấu để làm lại từ đầu?")) {
+        state.answers = {};
+        state.starred = {};
+        state.examSubmitted = false;
+        state.currentIdx = 0;
+        state.order = ALL_QUESTIONS.map(q => q.id);
+        render();
+      }
+    });
+
+    document.addEventListener("keydown", e => {
+      if (["INPUT", "SELECT"].includes(document.activeElement.tagName)) return;
+      const list = getFilteredQuestions();
+      if (!list.length) return;
+      const currentQ = list[state.currentIdx];
+      const key = e.key.toUpperCase();
+      if (["A", "B", "C", "D"].includes(key) && !(state.mode === "exam" && state.examSubmitted)) {
+        state.answers[currentQ.id] = key;
+        render();
+      } else if (e.key === "ArrowRight" && state.currentIdx < list.length - 1) {
+        state.currentIdx++;
+        render();
+      } else if (e.key === "ArrowLeft" && state.currentIdx > 0) {
+        state.currentIdx--;
+        render();
+      }
+    });
+
+    loadState();
+    document.getElementById("filter-select").value = state.filter;
+    document.getElementById("search-input").value = state.search;
+    render();
+  </script>
+</body>
+</html>
